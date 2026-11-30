@@ -1,5 +1,13 @@
 #include "Animation.h"
 
+Animation::Animation()
+	: m_name("")
+	, m_duration(0.0f)
+	, m_ticksPerSecond(0.0f)
+	, m_timeScale(1.0f)
+{
+}
+
 void Animation::SetEvent(std::function<void(World& world, Entity entity)> event, float timeStamp)
 {
 	Keyframe<std::function<void(World& world, Entity entity)>> keyframe;

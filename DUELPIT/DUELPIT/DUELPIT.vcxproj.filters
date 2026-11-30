@@ -1490,6 +1490,9 @@
     <ClInclude Include="UILayout.h">
       <Filter>Engine\Resource\Asset\UI</Filter>
     </ClInclude>
+    <ClInclude Include="Toggle.h">
+      <Filter>Engine\ECS\Component\UI\UIObjects</Filter>
+    </ClInclude>
   </ItemGroup>
   <ItemGroup>
     <None Include="SpriteRenderer.hlsl">

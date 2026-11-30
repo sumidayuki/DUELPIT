@@ -744,6 +744,15 @@ void ModelImporter::ProcessAnimationEvent(const std::string& name, Animation& an
                 break;
             }
 
+            case "notify-death"_h:
+            {
+                func = [](World& world, Entity entity)
+                {
+                    world.GetSystem<GameManagerSystem>()->NotifyDeath(entity, world);
+                };
+			    break;
+            }
+
             default:
                 break;
         }

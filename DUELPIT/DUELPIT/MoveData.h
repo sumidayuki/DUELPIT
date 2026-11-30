@@ -71,7 +71,9 @@ struct RollingParams
 struct MoveData
 {
 	uint32_t moveId = 0;						// MoveのID
+	std::string moveName = "";					// Moveの名前
 	std::string textName;						// ガイドテキストファイルのパス
+	Sprite* textSprite = nullptr;				// ガイドテキストのスプライト
 	MoveType type = MoveType::Idle;				// ムーブタイプ
 	float duration = 0.0f;						// このMoveの時間
 	float staminaCost = 0.0f;					// このMoveのスタミナ消費量

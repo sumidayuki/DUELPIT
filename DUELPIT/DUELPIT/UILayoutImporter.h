@@ -30,7 +30,7 @@ private:
 	void ProcessOnClick(const Json& json, Button& button);
 	void ProcessSlider(const Json& json, UIElement& element);
 	void ProcessVerticalLayout(const Json& json, UIElement& element);
-	Sprite* ProcessSprite(const Json& json);
+	Sprite* ProcessSprite(const Json& json, UIElement& element);
 	void ProcessRectTransform(const Json& json, RectTransform& rect);
 	void ProcessRectOffset(const Json& json, RectOffset& rectOffset);
 	void ProcessUIGraphic(const Json& json, UIGraphic& graphic);

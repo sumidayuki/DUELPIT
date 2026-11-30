@@ -37,7 +37,7 @@
                 },
                 "sprite": {
                     "source": "Assets/white.png"
-                }
+                },
                 "graphic": {
                     "color": [ 1, 1, 1, 1 ],
                     "depth": 0,
@@ -80,8 +80,10 @@
                     {
                         "name": "text",
                         "type": "Image",
-                        "source": "Assets/Images/Text/text_totitle.png",
-                        "rectT": {
+                        "sprite": {
+                            "source": "Assets/Images/Text/text_totitle.png"
+                        },
+                        "rectTransform": {
                             "pos": [ 0, 0 ],
                             "size": [ 250, 250 ],
                             "anchorMin": [ 0.5, 0.5 ],
@@ -99,7 +101,7 @@
             {
                 "name": "Retry",
                 "navigation": {
-                    "left": "ToTitle"
+                    "left": "ToTitleButton"
                 },
                 "type": "Button",
                 "onClick": {
@@ -107,13 +109,15 @@
                     "args": {
                     }
                 },
-                "source": "Assets/white.png",
+                "sprite": {
+                    "source": "Assets/white.png"
+                },
                 "normalColor": [ 0.65, 0.04, 0.04, 1 ],
                 "hoveredColor": [ 0.45, 0.02, 0.02, 1 ],
                 "selectedColor": [ 0.20, 0.01, 0.01, 1 ],
                 "pressedColor": [ 0.85, 0.08, 0.08, 1 ],
                 "disabledColor": [ 0.4, 0.4, 0.4, 1 ],
-                "rect": {
+                "rectTransform": {
                     "pos": [ 200, 200 ],
                     "size": [ 300, 150 ],
                     "anchorMin": [ 0.5, 0.5 ],
@@ -129,8 +133,10 @@
                     {
                         "name": "text",
                         "type": "Image",
-                        "source": "Assets/Images/Text/text_retry.png",
-                        "rectT": {
+                        "sprite": {
+                            "source": "Assets/Images/Text/text_retry.png"
+                        },
+                        "rectTransform": {
                             "pos": [ 0, 0 ],
                             "size": [ 250, 250 ],
                             "anchorMin": [ 0.5, 0.5 ],

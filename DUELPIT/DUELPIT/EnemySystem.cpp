@@ -260,12 +260,6 @@ void EnemySystem::Update(World& world)
 
 		if (hp.isDeath)
 		{
-			if (!animator.isPlaying)
-			{
-				world.GetSystem<GameManagerSystem>()->NotifyDeath(entity, world);
-				continue;
-			}
-
 			if (animator.currentClipName != "Death")
 			{
 				animator.isLoop = false;

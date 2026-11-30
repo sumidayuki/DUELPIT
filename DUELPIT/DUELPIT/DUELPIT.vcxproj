@@ -477,6 +477,7 @@
     <ClInclude Include="TextureImporter.h" />
     <ClInclude Include="TextureWrapMode.h" />
     <ClInclude Include="TitleScene.h" />
+    <ClInclude Include="Toggle.h" />
     <ClInclude Include="TransformAPI.h" />
     <ClInclude Include="TransformSystem.h" />
     <ClInclude Include="TypeInfo.h" />

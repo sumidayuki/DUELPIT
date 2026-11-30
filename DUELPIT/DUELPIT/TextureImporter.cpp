@@ -1,5 +1,7 @@
 #include "TextureImporter.h"
 #include "../External/DirectXTex/Include/DirectXTex.h"
+#include <algorithm>
+#include <cstdint>
 
 // ライブラリをリンクする
 #if defined(_DEBUG)
@@ -33,6 +35,89 @@ TextureImporter::TextureImporter()
 
 }
 
+// 画像の透明部分を除いた矩形を取得する
+Rect CalculateAlphaBounds(const DirectX::Image* image)
+{
+	Rect bounds{};
+
+	if (!image || !image->pixels || image->width == 0 || image->height == 0)
+	{
+		return bounds;
+	}
+
+	// ピクセル形式を RGBA8 に変換する
+	DirectX::ScratchImage rgbaImage;
+
+	HRESULT hr = DirectX::Convert(
+		*image,
+		DXGI_FORMAT_R8G8B8A8_UNORM,
+		DirectX::TEX_FILTER_DEFAULT,
+		0.0f,
+		rgbaImage);
+
+	if (FAILED(hr))
+	{
+		// 変換に失敗した場合は画像全体を範囲とする
+		bounds.x = 0.0f;
+		bounds.y = 0.0f;
+		bounds.width = static_cast<float>(image->width);
+		bounds.height = static_cast<float>(image->height);
+		return bounds;
+	}
+
+	const DirectX::Image* rgba = rgbaImage.GetImages();
+
+	if (!rgba || !rgba->pixels)
+	{
+		bounds.x = 0.0f;
+		bounds.y = 0.0f;
+		bounds.width = static_cast<float>(image->width);
+		bounds.height = static_cast<float>(image->height);
+		return bounds;
+	}
+
+	int minX = static_cast<int>(rgba->width);
+	int minY = static_cast<int>(rgba->height);
+	int maxX = -1;
+	int maxY = -1;
+
+	for (size_t y = 0; y < rgba->height; y++)
+	{
+		const uint8_t* row = rgba->pixels + y * rgba->rowPitch;
+
+		for (size_t x = 0; x < rgba->width; x++)
+		{
+			// RGBA8 のアルファ値は4バイト目
+			const uint8_t alpha = row[x * 4 + 3];
+
+			if (alpha > 0)
+			{
+				minX = (std::min)(minX, static_cast<int>(x));
+				minY = (std::min)(minY, static_cast<int>(y));
+				maxX = (std::max)(maxX, static_cast<int>(x));
+				maxY = (std::max)(maxY, static_cast<int>(y));
+			}
+		}
+	}
+
+	// 全て透明な画像
+	if (maxX < minX || maxY < minY)
+	{
+		bounds.x = 0.0f;
+		bounds.y = 0.0f;
+		bounds.width = 0.0f;
+		bounds.height = 0.0f;
+		return bounds;
+	}
+
+	// 最大座標も含めるため +1 する
+	bounds.x = static_cast<float>(minX);
+	bounds.y = static_cast<float>(minY);
+	bounds.width = static_cast<float>(maxX - minX + 1);
+	bounds.height = static_cast<float>(maxY - minY + 1);
+
+	return bounds;
+}
 
 void TextureImporter::SetWrapMode(TextureWrapMode wrapMode)
 {
@@ -210,6 +295,7 @@ Texture2D* TextureImporter::Import()
 	d3d12Device->CreateShaderResourceView(nativeTexture.Get(), nullptr, descriptorHeap->GetCPUDescriptorHandleForHeapStart());
 
 	Texture2D* texture2D = new Texture2D();
+	texture2D->m_alphaBounds = CalculateAlphaBounds(scratchImage.GetImages());
 	texture2D->m_dimension = TextureDimension::Tex2D;
 	texture2D->m_width = (int)resourceDesc.Width;
 	texture2D->m_height = (int)resourceDesc.Height;
@@ -465,6 +551,7 @@ Texture2D* TextureImporter::Import(const void* data, size_t size)
 	d3d12Device->CreateShaderResourceView(nativeTexture.Get(), nullptr, descriptorHeap->GetCPUDescriptorHandleForHeapStart());
 
 	Texture2D* texture2D = new Texture2D();
+	texture2D->m_alphaBounds = CalculateAlphaBounds(scratchImage.GetImages());
 	texture2D->m_dimension = TextureDimension::Tex2D;
 	texture2D->m_width = (int)resourceDesc.Width;
 	texture2D->m_height = (int)resourceDesc.Height;

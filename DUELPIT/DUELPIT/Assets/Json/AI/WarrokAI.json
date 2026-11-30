@@ -44,7 +44,7 @@
             "Conditions": [
                 {
                     "Type": "PlayerInRange",
-                    "Range": 160.0
+                    "Range": 130.0
                 }
             ]
         }

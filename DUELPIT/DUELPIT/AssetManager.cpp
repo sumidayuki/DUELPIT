@@ -1,5 +1,4 @@
 #include "AssetManager.h"
-#include "UILayout.h"
 
 AssetManager::AssetManager()
 {
@@ -278,4 +277,6 @@ void AssetManager::Clear()
 
     m_textureCache.clear();
 	m_audioCache.clear();
+	m_effectCache.clear();
+	m_uiLayoutCache.clear();
 }

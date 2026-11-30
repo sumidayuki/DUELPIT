@@ -54,7 +54,7 @@ UILayout* UILayoutImporter::Import()
 	// パスが空なら無効
 	if (path.empty())
 	{
-		return false;
+		return nullptr;
 	}
 
 	std::unique_ptr<CanvasData> canvasData = std::make_unique<CanvasData>();
@@ -71,6 +71,7 @@ UILayout* UILayoutImporter::Import()
 		std::ostringstream oss;
 		oss << "JSON要素の解析中にエラーが発生: " << e.what() << "\n";
 		OutputDebugStringA(oss.str().c_str());
+		return nullptr;
 	}
 	catch (const Json::type_error& e)
 	{
@@ -132,7 +133,7 @@ void UILayoutImporter::ProcessCanvas(const Json& json, CanvasData& canvasData)
 	{
 		UIElement element;
 		ProcessElement(elementJson, element);
-		canvasData.uiElements.push_back(element);
+		canvasData.uiElements.push_back(std::make_unique<UIElement>(std::move(element)));
 	}
 
 	// キャンバスを開いた際に選択するオブジェクトを設定
@@ -149,16 +150,19 @@ void UILayoutImporter::ProcessCanvas(const Json& json, CanvasData& canvasData)
 void UILayoutImporter::ProcessElement(const Json& json, UIElement& element)
 {
 	element.name = json.value("name", "UIElement");
+	element.canvasName = json.value("canvasName", "");
 	const std::string& type = json["type"].get<std::string>();
 
+	// RectTransformの設定
 	if(json.contains("rectTransform"))
 	{
 		const Json& rectJson = json.value("rectTransform", Json::object());
-		RectTransform rectT;
-		ProcessRectTransform(rectJson, rectT);
-		element.rectTransform = std::make_unique<RectTransform>(std::move(rectT));
+		RectTransform rect;
+		ProcessRectTransform(rectJson, rect);
+		element.rectTransform = std::make_unique<RectTransform>(std::move(rect));
 	}
 
+	// Graphicの設定
 	if(json.contains("graphic"))
 	{
 		const Json& graphicJson = json.value("graphic", Json::object());
@@ -167,6 +171,7 @@ void UILayoutImporter::ProcessElement(const Json& json, UIElement& element)
 		element.graphic = std::make_unique<UIGraphic>(std::move(graphic));
 	}
 
+	// UI要素のタイプに応じて処理を分岐
 	if (type == "Image")
 	{
 		ProcessImage(json, element);
@@ -242,7 +247,7 @@ void UILayoutImporter::ProcessNavigation(const Json& json, UINavigation& navigat
 void UILayoutImporter::ProcessImage(const Json& json, UIElement& element)
 {
 	const Json& spriteJson = json.value("sprite", Json::object());
-	Sprite* sprite = ProcessSprite(spriteJson);
+	Sprite* sprite = ProcessSprite(spriteJson, element);
 
 	Image image;
 	image.sprite = sprite;
@@ -258,7 +263,7 @@ void UILayoutImporter::ProcessPanel(const Json& json, UIElement& element)
 void UILayoutImporter::ProcessButton(const Json& json, UIElement& element)
 {
 	const Json& spriteJson = json.value("sprite", Json::object());
-	Sprite* sprite = ProcessSprite(spriteJson);
+	Sprite* sprite = ProcessSprite(spriteJson, element);
 
 	std::vector<float> normalColor = json.value("normalColor", std::vector<float>{ 0.8f, 0.8f, 0.8f, 1.0f });
 	std::vector<float> hoveredColor = json.value("hoveredColor", std::vector<float>{ 0.9f, 0.9f, 0.9f, 1.0f });
@@ -304,14 +309,14 @@ void UILayoutImporter::ProcessOnClick(const Json& json, Button& button)
 void UILayoutImporter::ProcessSlider(const Json& json, UIElement& element)
 {
 	// 背景画像と色を取得
-	const std::string& background = json.value("background", Json::object());
-	Sprite* backgroundSprite = ProcessSprite(background);
+	const Json& background = json.value("background", Json::object());
+	Sprite* backgroundSprite = ProcessSprite(background, element);
 	std::vector<float> backgroundColor = json.value("backgroundColor", std::vector<float>{ 1.0f, 1.0f, 1.0f, 1.0f });
 	Color bgColor = Color(backgroundColor[0], backgroundColor[1], backgroundColor[2], backgroundColor[3]);
 
 	// 画像と色を取得
-	const std::string& fill = json.value("fill", Json::object());
-	Sprite* fillSprite = ProcessSprite(fill);
+	const Json& fill = json.value("fill", Json::object());
+	Sprite* fillSprite = ProcessSprite(fill, element);
 	std::vector<float> fillColor = json.value("fillColor", std::vector<float>{ 1.0f, 1.0f, 1.0f, 1.0f });
 	Color fColor = Color(fillColor[0], fillColor[1], fillColor[2], fillColor[3]);
 
@@ -358,7 +363,7 @@ void UILayoutImporter::ProcessVerticalLayout(const Json& json, UIElement& elemen
 	element.component = std::make_unique<std::variant<std::monostate, Image, Button, Slider, VerticalLayoutGroup>>(std::move(vlg));
 }
 
-Sprite* UILayoutImporter::ProcessSprite(const Json& json)
+Sprite* UILayoutImporter::ProcessSprite(const Json& json, UIElement& element)
 {
 	// スプライトのパスを取得
 	std::string source = json.value("source", "");
@@ -390,6 +395,19 @@ Sprite* UILayoutImporter::ProcessSprite(const Json& json)
 	Vector2 pixelsPerUnit;
 	std::vector<float> pixelsPerUnitValues = json.value("pixelsPerUnit", std::vector<float>{ 1.0f, 1.0f });
 	pixelsPerUnit = Vector2(pixelsPerUnitValues[0], pixelsPerUnitValues[1]);
+
+	bool isTrimmed = json.value("isTrimmed", false);
+	if(isTrimmed)
+	{
+		if (json.contains("fitRtToSprite"))
+		{
+			const Json& autoSizeToSpriteJson = json.value("fitRtToSprite", Json::object());
+			float sizeFactor = autoSizeToSpriteJson.value("sizeFactor", 1.0f);
+			element.rectTransform.get()->sizeDelta = Vector2((float)texture->GetAlphaBounds().width * sizeFactor, 
+				(float)texture->GetAlphaBounds().height * sizeFactor);
+		}
+		return Sprite::CreateTrimmed(texture, pivot, pixelsPerUnit.x, pixelsPerUnit.y);
+	}
 
 	return Sprite::Create(texture, rect, pivot, pixelsPerUnit.x, pixelsPerUnit.y);
 }

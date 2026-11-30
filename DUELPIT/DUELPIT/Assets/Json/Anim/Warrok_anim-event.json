@@ -36,6 +36,13 @@
 				"frame":  100
 			}
         ]
+    },
+    "Death": {
+        "events": [
+            {
+                "type": "notify-death",
+                "frame": 230
+            }
+        ]
     }
-
 }

@@ -46,7 +46,6 @@ bool GameManagerSystem::Load(World& world)
 {
 	m_enemy = INVALID_ENTITY;
 	m_player = INVALID_ENTITY;
-	m_isPause = false;
 
 	return true;
 }
@@ -62,6 +61,23 @@ void GameManagerSystem::Start(World& world)
 	rolling.direction = Vector3::zero;
 	world.AddComponent<RollingState>(player, rolling);
 	CharacterInfoRegistry::GetInstance()->CharcterInitialize("Archer", player, world);
+
+	Animator* animator = world.GetComponent<Animator>(player);
+	for (auto& clip : animator->clips)
+	{
+		if (clip.second->GetName() == "Rolling")
+		{
+			clip.second->SetTimeScale(2.0f);
+		}
+		else if (clip.second->GetName() == "Run_Forward")
+		{
+			clip.second->SetTimeScale(1.5f);
+		}
+		else if (clip.second->GetName() == "Hit_00")
+		{
+			clip.second->SetTimeScale(0.7f);
+		}
+	}
 
 	m_player = player;
 
@@ -112,21 +128,4 @@ void GameManagerSystem::Start(World& world)
 
 void GameManagerSystem::Update(World& world)
 {
-	if (Keyboard::GetKeyState(KeyCode::Escape).WasPressedThisFrame())
-	{
-		UIManager* instance = UIManager::GetInstance();
-		if (instance->HasOpenCanvas())
-		{
-			if (instance->GetCanvas(HashString("PauseUI")) == instance->GetCurrentCanvas())
-			{
-				instance->CloseCanvas(world);
-				m_isPause = false;
-			}
-			else
-			{
-				instance->OpenCanvas(world, HashString("PauseUI"));
-				m_isPause = true;
-			}
-		}
-	}
 }

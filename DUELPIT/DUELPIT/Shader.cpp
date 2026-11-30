@@ -112,8 +112,16 @@ bool Shader::Create(ID3D12RootSignature* rootSig)
 	ID3D12Device* device = Graphics::GetD3D12Device();
 
 	// HLSLƒRƒ“ƒpƒCƒ‹
-	m_vertexShader.Attach(new ShaderBytecode(m_info.hlslPath.c_str(), m_info.vsEntry.c_str(), m_info.vsShaderModel.c_str()));
-	m_pixelShader.Attach(new ShaderBytecode(m_info.hlslPath.c_str(), m_info.psEntry.c_str(), m_info.psShaderModel.c_str()));
+	m_vertexShader.Attach(
+		new ShaderBytecode(
+			m_info.hlslPath.c_str(), m_info.vsEntry.c_str(), m_info.vsShaderModel.c_str()
+		)
+	);
+	m_pixelShader.Attach(
+		new ShaderBytecode(
+			m_info.hlslPath.c_str(), m_info.psEntry.c_str(), m_info.psShaderModel.c_str()
+		)
+	);
 
 	if (!m_vertexShader || !m_vertexShader->GetBytecodePointer())
 	{
@@ -201,7 +209,7 @@ bool Shader::Create(ID3D12RootSignature* rootSig)
 		}
 	}
 
-	// PSO Descriptor
+	// GPSO
 	D3D12_GRAPHICS_PIPELINE_STATE_DESC psoDesc = {};
 	psoDesc.pRootSignature = rootSig;
 	psoDesc.VS = { m_vertexShader->GetBytecodePointer(), m_vertexShader->GetBytecodeLength() };

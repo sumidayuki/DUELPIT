@@ -9,13 +9,15 @@
             {
                 "name": "Image_Title",
                 "type": "Image",
-                "source": "Assets/Title.png",
-                "rectT": {
+                "rectTransform": {
                     "pos": [ 0, 0 ],
                     "size": [ 1920, 1080 ],
                     "anchorMin": [ 0.5, 0.5 ],
                     "anchorMax": [ 0.5, 0.5 ],
                     "pivot": [ 0.5, 0.5 ]
+                },
+                "sprite": {
+                    "source": "Assets/Title.png"
                 },
                 "graphic": {
                     "color": [ 1, 1, 1, 1 ],
@@ -26,8 +28,10 @@
             {
                 "name": "Text_Title",
                 "type": "Image",
-                "source": "Assets/Title_Text.png",
-                "rectT": {
+                "sprite": {
+                    "source": "Assets/Title_Text.png"
+                },
+                "rectTransform": {
                     "pos": [ 0, 300 ],
                     "size": [ 1100, 200 ],
                     "anchorMin": [ 0.5, 0.5 ],

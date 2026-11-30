@@ -22,10 +22,13 @@ private:
 	std::string m_name;													// アニメーション名
 	float m_duration;													// アニメーションの長さ
 	float m_ticksPerSecond;												// 1秒あたりのtick数
+	float m_timeScale;													// アニメーションの再生速度
 	std::unordered_map<std::string, BoneAnimation> m_boneAnimations;	// ボーン名をキーとしたアニメーションデータ
 	std::vector<Keyframe<std::function<void(World& world, Entity entity)>>> m_events;
 
 public:
+	Animation();
+
 	/// <summary>
 	/// アニメーション名を取得します。
 	/// </summary>
@@ -43,6 +46,8 @@ public:
 	/// </summary>
 	/// <returns></returns>
 	float GetTicksPerSecond() const { return m_ticksPerSecond; }
+
+	float GetTimeScale() const { return m_timeScale; }
 
 	/// <summary>
 	/// アニメーションの総再生時間を秒で取得します。
@@ -63,6 +68,8 @@ public:
 	/// </summary>
 	/// <param name="duration"></param>
 	void SetDuration(float duration) { m_duration = duration; }
+
+	void SetTimeScale(float timeScale) { m_timeScale = timeScale; }
 
 	/// <summary>
 	/// 1秒あたりのtick数を設定します。

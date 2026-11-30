@@ -46,14 +46,35 @@ void PlayerActionGuideSystem::Update(World& world)
 			}
 
 			// ガイドテキストのUIオブジェクトを取得
-			Entity text = UIManager::GetInstance()->GetUIObject(HashString("MainSceneUI"), HashString(nextMove.textName.c_str()));
+			Entity text = UIManager::GetInstance()->GetUIObject(HashString("ActionGuideUI"), HashString(nextMove.textName.c_str()));
+
+			if (text == INVALID_ENTITY)
+			{
+				OutputDebugStringA(("UI not found: " + nextMove.moveName + "\n").c_str());
+				continue;
+			}
 
 			UIGraphic* textUI = world.GetComponent<UIGraphic>(text);
 			if (!textUI)
 			{
+				OutputDebugStringA(("UI not found: " + nextMove.moveName + "\n").c_str());
 				continue;
 			}
 
+			Image* textImage = world.GetComponent<Image>(text);
+			if (!textImage)
+			{
+				OutputDebugStringA(("UI not fount:" + nextMove.moveName + "\n").c_str());
+			}
+
+			RectTransform* rectTransform = world.GetComponent<RectTransform>(text);
+			if (!rectTransform)
+			{
+				OutputDebugStringA(("UI not fount:" + nextMove.moveName + "\n").c_str());
+			}
+
+			textImage->sprite = nextMove.textSprite;
+			rectTransform->sizeDelta = Vector2(nextMove.textSprite->GetRect().width * 0.5f, nextMove.textSprite->GetRect().height * 0.5f);
 			textUI->isEnabled = true;
 
 			Transform* textTransform = world.GetComponent<Transform>(text);
@@ -70,6 +91,12 @@ void PlayerActionGuideSystem::Update(World& world)
 
 			UIGraphic* childUI = world.GetComponent<UIGraphic>(child->entity);
 			Image* childImage = world.GetComponent<Image>(child->entity);
+			RectTransform* childRect = world.GetComponent<RectTransform>(child->entity);
+
+			if (childRect)
+			{
+				childRect->anchoredPosition = Vector2(rectTransform->anchoredPosition.x + (nextMove.textSprite->GetRect().width * 0.25f) + 40.0f, 0.0f);
+			}
 
 			if (childImage)
 			{
@@ -86,7 +113,7 @@ void PlayerActionGuideSystem::Update(World& world)
 
 void PlayerActionGuideSystem::SetEnableAll(bool isEnable, World& world)
 {
-	Entity guideEntity = UIManager::GetInstance()->GetUIObject(HashString("MainSceneUI"), HashString("PlayerActionGuide"));
+	Entity guideEntity = UIManager::GetInstance()->GetUIObject(HashString("ActionGuideUI"), HashString("PlayerActionGuide"));
 
 	Transform* guideT = world.GetComponent<Transform>(guideEntity);
 	if (!guideT)

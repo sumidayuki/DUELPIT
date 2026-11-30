@@ -9,7 +9,9 @@ namespace UIAPI
 
 	bool IsCanvasEnabled(World& world, Entity canvas);
 
-	Entity CreateLayout(World& world, const std::wstring& layoutPath, Entity parentEntity = INVALID_ENTITY, LayerMask layer = Layers::UI);
+	Entity CreateLayout(World& world, const std::wstring& layoutPath, Entity parentEntity = INVALID_ENTITY, LayerMask layer = Layers::UI, bool isEnable = true);
+
+	Entity CreateUIElementRecursive(World& world, Entity parentEntity, uint64_t canvasID, UIElement* element, LayerMask layer);
 
 	// Canvasエンティティを作成します。
     Entity CreateCanvas(World& world, RenderMode mode = RenderMode::ScreenSpaceOverlay, int sortingOrder = 0);

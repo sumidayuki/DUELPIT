@@ -1,86 +1,103 @@
+
 #include "UIButtonSystem.h"
 
 void UIButtonSystem::Update(World& world)
 {
-    // イベントシステムの状態を取得
-    EventSystem* eventState = nullptr;
-    View<EventSystem> evtView(world);
-    for (auto [e, evt] : evtView) 
-    { 
-        eventState = &evt; 
-        break; 
-    }
+	// イベントシステムの状態を取得
+	EventSystem* eventState = nullptr;
 
-    if (!eventState) return;
+	View<EventSystem> evtView(world);
 
-    // 入力判定をキャッシュ
-    bool mouseReleased = Mouse::GetButtonState(MouseButton::Left).WasReleasedThisFrame();
-    bool controllerSubmit = InputManager::GetGamepad(0) && InputManager::GetGamepad(0)->A().WasPressedThisFrame();
+	for (auto [entity, evt] : evtView)
+	{
+		eventState = &evt;
+		break;
+	}
 
-    View<Button> btnView(world);
-    for (auto [entity, button] : btnView)
-    {
-        button.wasClicked = false; // フラグのリセット
+	if (!eventState)
+	{
+		return;
+	}
 
-        UIGraphic* graphic = world.GetComponent<UIGraphic>(entity);
-        if (!graphic) continue;
+	View<Button, UIGraphic> btnView(world);
 
-        UIButtonState nextState = UIButtonState::Normal;
+	for (auto [entity, button, graphic] : btnView)
+	{
+		// クリックフラグのリセット
+		button.wasClicked = false;
 
-        if (button.state == UIButtonState::Disabled)
-        {
-            nextState = UIButtonState::Disabled;
-        }
-        else if (eventState->currentPressed == entity)
-        {
-            nextState = UIButtonState::Pressed;
-        }
-        else if (eventState->currentHovered == entity)
-        {
-            nextState = UIButtonState::Hovered;
-            // マウスを離したときにクリック成立
-            if (button.state == UIButtonState::Pressed && mouseReleased) {
-                button.wasClicked = true;
-            }
-        }
-        else if (eventState->currentSelected == entity)
-        {
-            nextState = UIButtonState::Selected;
-            // コントローラーのAボタン等でクリック成立
-            if (controllerSubmit) {
-                button.wasClicked = true;
-            }
-        }
+		// 無効なUIは操作できない
+		if (!graphic.isEnabled)
+		{
+			button.state = UIButtonState::Disabled;
+			graphic.color = button.disabledColor;
+			continue;
+		}
 
-        button.state = nextState;
+		UIButtonState nextState = UIButtonState::Normal;
 
-        // 色の更新
-        switch (nextState)
-        {
-            case UIButtonState::Normal:   
-                graphic->color = button.normalColor;   
-                break;
+		if (button.state == UIButtonState::Disabled)
+		{
+			// Disabled状態から復帰した場合は通常状態へ戻す
+			nextState = UIButtonState::Normal;
+		}
 
-            case UIButtonState::Hovered:  
-                graphic->color = button.hoveredColor;  
-                break;
+		if (button.state == UIButtonState::Disabled)
+		{
+			nextState = UIButtonState::Disabled;
+		}
+		else if (eventState->currentPressed == entity)
+		{
+			nextState = UIButtonState::Pressed;
+		}
+		else if (eventState->currentHovered == entity)
+		{
+			nextState = UIButtonState::Hovered;
+		}
+		else if (eventState->currentSelected == entity)
+		{
+			nextState = UIButtonState::Selected;
+		}
 
-            case UIButtonState::Pressed:  
-                graphic->color = button.pressedColor;  
-                break;
-            
-            case UIButtonState::Selected: 
-                graphic->color = button.selectedColor; 
-                break;
-        
-            case UIButtonState::Disabled: 
-                graphic->color = button.disabledColor; 
-                break;
-        }
+		// イベントシステムからの通知でクリックを判定
+		if (button.state != UIButtonState::Disabled)
+		{
+			if (eventState->clickedEntity == entity || eventState->submittedEntity == entity)
+			{
+				button.wasClicked = true;
+			}
+		}
 
-        if (button.wasClicked && button.onClick)
-        {
-            button.onClick(); // 登録された関数を呼び出す
-        }
-    }
+		button.state = nextState;
+
+		// 色の更新
+		switch (nextState)
+		{
+		case UIButtonState::Normal:
+			graphic.color = button.normalColor;
+			break;
+
+		case UIButtonState::Hovered:
+			graphic.color = button.hoveredColor;
+			break;
+
+		case UIButtonState::Pressed:
+			graphic.color = button.pressedColor;
+			break;
+
+		case UIButtonState::Selected:
+			graphic.color = button.selectedColor;
+			break;
+
+		case UIButtonState::Disabled:
+			graphic.color = button.disabledColor;
+			break;
+		}
+
+		// クリック処理
+		if (button.wasClicked && button.onClick)
+		{
+			button.onClick();
+		}
+	}
 }

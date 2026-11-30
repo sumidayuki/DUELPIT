@@ -11,6 +11,8 @@
 
 void Application::Run()
 {
+    m_mainThreadId = ::GetCurrentThreadId();
+
     // ゲーム用のウィンドウを作成
     m_gameWindow = new Windows::NativeWindow();  // "DirectX12プログラミング"
     m_gameWindow->SetClientSize({ Screen::GetWidth(), Screen::GetHeight() });
@@ -36,6 +38,11 @@ void Application::Shutdown()
 {
     m_sceneManager = nullptr;
     m_gameWindow = nullptr;
+}
+
+void Application::QuitApplication()
+{
+    ::PostThreadMessage(m_mainThreadId, WM_QUIT, 0, 0);
 }
 
 void Application::PumpMessage()

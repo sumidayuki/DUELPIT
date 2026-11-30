@@ -14,11 +14,6 @@ MainScene::MainScene()
 bool MainScene::Load()
 {
 	CharacterInfoRegistry::CreateSingleton();
-	CharacterImporter characterImporter;
-	characterImporter.Import();
-
-	AIRuleImporter aiImporter;
-	aiImporter.Import();
 
 	AssetManager::GetInstance()->LoadAsset(AssetType::Model, L"Assets/Archer.fbx");
 	AssetManager::GetInstance()->LoadAsset(AssetType::Model, L"Assets/Arrow.fbx");
@@ -32,9 +27,11 @@ bool MainScene::Load()
 	AssetManager::GetInstance()->LoadAsset(AssetType::Texture, L"Assets/TextureNormal-00.jpg");
 	AssetManager::GetInstance()->LoadAsset(AssetType::Texture, L"Assets/Stage/T_Wall_C.png");
 	AssetManager::GetInstance()->LoadAsset(AssetType::Texture, L"Assets/Stage/T_Wall_N.png");
+	AssetManager::GetInstance()->LoadAssetsFromDirectory(AssetType::Texture, L"Assets");
 	AssetManager::GetInstance()->LoadAssetsFromDirectory(AssetType::Texture, L"Assets/Images/InputDevice_Icons/Key_Icons");
 	AssetManager::GetInstance()->LoadAssetsFromDirectory(AssetType::Texture, L"Assets/Images/InputDevice_Icons/Gamepad_Icons/xbox");
 	AssetManager::GetInstance()->LoadAssetsFromDirectory(AssetType::Texture, L"Assets/Images/InputDevice_Icons/Mouse_Icons");
+	AssetManager::GetInstance()->LoadAssetsFromDirectory(AssetType::Texture, L"Assets/Images/Text/ActionGuide/Archer");
 	AssetManager::GetInstance()->LoadAssetsFromDirectory(AssetType::Texture, L"Assets/Images/Text");
 	AssetManager::GetInstance()->LoadAsset(AssetType::Audio, L"Assets/Audio/SE/Archer/se-foot.wav");
 	AssetManager::GetInstance()->LoadAsset(AssetType::Audio, L"Assets/Audio/SE/Archer/se-guard.wav");
@@ -44,7 +41,17 @@ bool MainScene::Load()
 	AssetManager::GetInstance()->LoadAsset(AssetType::Audio, L"Assets/Audio/SE/Warrok/se-punch.wav");
 	AssetManager::GetInstance()->LoadAsset(AssetType::Audio, L"Assets/Audio/SE/Warrok/se-jump.wav");
 	AssetManager::GetInstance()->LoadAssetsFromDirectory(AssetType::Effect, L"Assets/Effects");
-	AssetManager::GetInstance()->LoadAssetsFromDirectory(AssetType::UILayout, L"Assets/Json/UI");
+	AssetManager::GetInstance()->LoadAsset(AssetType::UILayout, L"Assets/Json/UI/MainSceneUI.json");
+	AssetManager::GetInstance()->LoadAsset(AssetType::UILayout, L"Assets/Json/UI/PauseUI.json");
+	AssetManager::GetInstance()->LoadAsset(AssetType::UILayout, L"Assets/Json/UI/ResultUI.json");
+	AssetManager::GetInstance()->LoadAsset(AssetType::UILayout, L"Assets/Json/UI/ActionGuideUI.json");
+	AssetManager::GetInstance()->LoadAsset(AssetType::UILayout, L"Assets/Json/UI/QuitConfirmationUI.json");
+
+	CharacterImporter characterImporter;
+	characterImporter.Import();
+
+	AIRuleImporter aiImporter;
+	aiImporter.Import();
 
 	// Worldにシステムを追加
 	m_world.AddSystem(std::make_unique<GameManagerSystem>());
@@ -59,7 +66,11 @@ bool MainScene::Load()
 	m_world.AddSystem(std::make_unique<EnemySystem>());
 	m_world.AddSystem(std::make_unique<ArrowSystem>());
 
-	UIManager::GetInstance()->ShowCanvas(m_world, HashString("MainSceneUI"));
+	UIAPI::CreateLayout(m_world, L"Assets/Json/UI/MainSceneUI.json", INVALID_ENTITY, Layers::UI, true);
+	UIAPI::CreateLayout(m_world, L"Assets/Json/UI/ResultUI.json", INVALID_ENTITY, Layers::UI, false);
+	UIAPI::CreateLayout(m_world, L"Assets/Json/UI/PauseUI.json", INVALID_ENTITY, Layers::UI, false);
+	UIAPI::CreateLayout(m_world, L"Assets/Json/UI/ActionGuideUI.json", INVALID_ENTITY, Layers::UI, true);
+	UIAPI::CreateLayout(m_world, L"Assets/Json/UI/QuitConfirmationUI.json", INVALID_ENTITY, Layers::UI, false);
 
 	return true;
 }
@@ -95,6 +106,18 @@ void MainScene::Start()
 
 void MainScene::Update()
 {
+	if (Keyboard::GetKeyState(KeyCode::Escape).WasPressedThisFrame())
+	{
+		UIManager* instance = UIManager::GetInstance();
+		if (instance->HasOpenCanvas())
+		{
+			instance->CloseCanvas(m_world);
+		}
+		else
+		{
+			instance->OpenCanvas(m_world, HashString("PauseUI"));
+		}
+	}
 }
 
 void MainScene::Draw()

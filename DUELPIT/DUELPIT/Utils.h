@@ -16,7 +16,9 @@ namespace std
 // Entity
 //---------------------------------------------------------------------------------------------------------------------
 
-static const Entity INVALID_ENTITY = { UINT32_MAX, UINT32_MAX };
+static const EntitySize INVALID_ENTITYSIZE = UINT32_MAX;
+
+static const Entity INVALID_ENTITY = { INVALID_ENTITYSIZE, INVALID_ENTITYSIZE };
 
 // 非メンバーの比較演算子を定義する
 inline bool operator==(const Entity& lhs, const Entity& rhs)

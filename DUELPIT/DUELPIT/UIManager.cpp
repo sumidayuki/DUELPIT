@@ -75,9 +75,12 @@ bool UIManager::OpenCanvas(World& world, uint64_t canvasID)
 		return false;
 	}
 
+	UIAPI::SetEnableCanvas(world, canvas, true);
+
 	if (canvasData->canvasMode == UICanvasMode::HUD)
 	{
-		return false;
+		ShowCanvas(world, canvasID);
+		return true;
 	}
 
 	if (IsCanvasOpen(canvas))
@@ -85,14 +88,15 @@ bool UIManager::OpenCanvas(World& world, uint64_t canvasID)
 		return false;
 	}
 
+	// このCanvasをスタックに追加する
 	m_canvasStack.push_back(canvas);
 
-	UIAPI::SetEnableCanvas(world, canvas, true);
-
-	if (canvasData->firstSelected != INVALID_ENTITY && 
-		InputManager::GetCurrentInputDeviceType() == InputDeviceType::Gamepad)
+	// Canvasに設定されているfirstSelectedを選択する
+	Entity firstSelected = GetUIObject(HashString(canvas.name.c_str()), canvasData->firstSelected);
+	if (firstSelected != INVALID_ENTITY && InputManager::GetCurrentInputDeviceType() == InputDeviceType::Gamepad)
 	{
-		UIEventSystem::SetSelected(canvasData->firstSelected);
+		// コントローラー操作時はfirstSelectedを選択する
+		UIEventSystem::SetSelected(firstSelected);
 	}
 
 	if (canvasData->pauseGame)
@@ -110,23 +114,26 @@ bool UIManager::CloseCanvas(World& world)
 		return false;
 	}
 
+	// スタックの一番上のCanvasを閉じる
 	Entity canvas = m_canvasStack.back();
-
 	m_canvasStack.pop_back();
-
 	UIAPI::SetEnableCanvas(world, canvas, false);
 
-	// 下にCanvasが残っている
+	// 下にCanvasが残っているか
 	if (!m_canvasStack.empty())
 	{
+		// 前のCanvasのfirstSelectedを選択する
 		Entity previousCanvas = m_canvasStack.back();
-
+		
 		Canvas* canvasData = world.GetComponent<Canvas>(previousCanvas);
-
-		if (canvasData && canvasData->firstSelected != INVALID_ENTITY && 
-			InputManager::GetCurrentInputDeviceType() == InputDeviceType::Gamepad)
+		if (canvasData)
 		{
-			UIEventSystem::SetSelected(canvasData->firstSelected);
+			// 前のCanvasのfirstSelectedを取得
+			Entity firstSelected = GetUIObject(HashString(previousCanvas.name.c_str()), canvasData->firstSelected);
+			if (firstSelected != INVALID_ENTITY && InputManager::GetCurrentInputDeviceType() == InputDeviceType::Gamepad)
+			{
+				UIEventSystem::SetSelected(firstSelected);
+			}
 		}
 	}
 	else

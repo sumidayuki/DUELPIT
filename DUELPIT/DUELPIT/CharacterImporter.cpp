@@ -204,8 +204,17 @@ void CharacterImporter::ProcessMoves(const Json& json, CharacterInfo& info)
 
 void CharacterImporter::ProcessMove(const Json& json, MoveData& move)
 {
-	move.moveId = FNV1a_Hash<uint32_t>(json.value("moveId", ""));
+	const std::string moveName = json.value("moveId", "");
+	move.moveId = FNV1a_Hash<uint32_t>(moveName);
+	move.moveName = moveName;
+	const std::wstring& textPath =
+		L"Assets/Images/Text/ActionGuide/" +
+		GetFileNameWithoutExtension() + L"/" +
+		UTF8toUTF16LE::Convert(moveName) + L".png";
+	Texture2D* textTex = AssetManager::GetInstance()->GetAsset<Texture2D>(AssetType::Texture, textPath);
+	Sprite* textSprite = Sprite::CreateTrimmed(textTex, Vector2(0.5f, 0.5f), 1.0f, 1.0f);
 	move.textName = json.value("textName", "");
+	move.textSprite = textSprite;
 	move.duration = json.value("duration", 0.0f);
 	move.staminaCost = json.value("staminaCost", 0.0f);
 

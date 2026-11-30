@@ -349,6 +349,7 @@ enum class GamepadButton;
 #include "ShapeRendererSystem.h"
 */
 
+#include "UILayout.h"
 #include "UIManager.h"
 #include "AudioManager.h"
 #include "EffectManager.h"

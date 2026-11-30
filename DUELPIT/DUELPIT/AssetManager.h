@@ -2,8 +2,6 @@
 
 #include "UILayoutImporter.h"
 
-class UILayout;
-
 enum class AssetType
 {
 	Texture,

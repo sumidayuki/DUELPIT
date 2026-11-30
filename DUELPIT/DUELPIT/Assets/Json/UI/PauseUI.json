@@ -9,8 +9,10 @@
             {
                 "name": "Background",
                 "type": "Image",
-                "source": "Assets/white.png",
-                "rectT": {
+                "sprite": {
+                    "source": "Assets/white.png"
+                },
+                "rectTransform": {
                     "pos": [ 0, 0 ],
                     "size": [ 1920, 1080 ],
                     "anchorMin": [ 0.5, 0.5 ],
@@ -26,10 +28,12 @@
             {
                 "name": "PauseText",
                 "type": "Image",
-                "source": "Assets/Images/Text/text_pause.png",
-                "rectT": {
-                    "pos": [ 0, -190 ],
-                    "size": [ 1000, 1000 ],
+                "sprite": {
+                    "source": "Assets/Images/Text/text_pause.png"
+                },
+                "rectTransform": {
+                    "pos": [ 0, -250 ],
+                    "size": [ 850, 200 ],
                     "anchorMin": [ 0.5, 0.5 ],
                     "anchorMax": [ 0.5, 0.5 ],
                     "pivot": [ 0.5, 0.5 ]
@@ -39,6 +43,211 @@
                     "depth": 0,
                     "raycastTarget": false
                 }
+            },
+            {
+                "name": "CancelButton",
+                "type": "Button",
+                "onClick": {
+                    "function": "CloseCanvas",
+                    "args": {
+                    }
+                },
+                "navigation": {
+                    "down": "OpenSettingButton"
+                },
+                "sprite": {
+                    "source": "Assets/button_cancel.png"
+                },
+                "normalColor": [ 0.95, 0.95, 0.95, 1 ],
+                "hoveredColor": [ 0.80, 0.80, 0.80, 1 ],
+                "selectedColor": [ 0.65, 0.65, 0.65, 1 ],
+                "pressedColor": [ 0.88, 0.88, 0.88, 1 ],
+                "disabledColor": [ 0.45, 0.45, 0.45, 1 ],
+                "rectTransform": {
+                    "pos": [ 910, -490 ],
+                    "size": [ 100, 100 ],
+                    "anchorMin": [ 0.5, 0.5 ],
+                    "anchorMax": [ 0.5, 0.5 ],
+                    "pivot": [ 0.5, 0.5 ]
+                },
+                "graphic": {
+                    "color": [ 1, 1, 1, 1 ],
+                    "depth": 0,
+                    "raycastTarget": true
+                }
+            },
+            {
+                "name": "OpenSettingButton",
+                "type": "Button",
+                "onClick": {
+                    "function": "OpenCanvas",
+                    "args": {
+                        "canvasName": "SettingUI"
+                    }
+                },
+                "navigation": {
+                    "up": "CancelButton",
+                    "down": "ToTitleButton"
+                },
+                "sprite": {
+                    "source": "Assets/white.png"
+                },
+                "normalColor": [ 0.95, 0.95, 0.95, 1 ],
+                "hoveredColor": [ 0.80, 0.80, 0.80, 1 ],
+                "selectedColor": [ 0.65, 0.65, 0.65, 1 ],
+                "pressedColor": [ 0.88, 0.88, 0.88, 1 ],
+                "disabledColor": [ 0.45, 0.45, 0.45, 1 ],
+                "rectTransform": {
+                    "pos": [ 0, 0 ],
+                    "size": [ 300, 100 ],
+                    "anchorMin": [ 0.5, 0.5 ],
+                    "anchorMax": [ 0.5, 0.5 ],
+                    "pivot": [ 0.5, 0.5 ]
+                },
+                "graphic": {
+                    "color": [ 1, 1, 1, 1 ],
+                    "depth": 0,
+                    "raycastTarget": true
+                },
+                "children": [
+                    {
+                        "name": "text",
+                        "type": "Image",
+                        "sprite": {
+                            "source": "Assets/Images/Text/text_setting.png",
+                            "isTrimmed": true,
+                            "fitRtToSprite": {
+                            }
+                        },
+                        "rectTransform": {
+                            "pos": [ 0, 0 ],
+                            "size": [ 275, 75 ],
+                            "anchorMin": [ 0.5, 0.5 ],
+                            "anchorMax": [ 0.5, 0.5 ],
+                            "pivot": [ 0.5, 0.5 ]
+                        },
+                        "graphic": {
+                            "color": [ 1, 1, 1, 1 ],
+                            "depth": 0,
+                            "raycastTarget": false
+                        }
+                    }
+                ]
+            },
+            {
+                "name": "ToTitleButton",
+                "type": "Button",
+                "onClick": {
+                    "function": "LoadToScene",
+                    "args": {
+                        "sceneName": "Title"
+                    }
+                },
+                "navigation": {
+                    "up": "OpenSettingButton",
+                    "down": "QuitApplicationButton"
+                },
+                "sprite": {
+                    "source": "Assets/white.png"
+                },
+                "normalColor": [ 0.95, 0.95, 0.95, 1 ],
+                "hoveredColor": [ 0.80, 0.80, 0.80, 1 ],
+                "selectedColor": [ 0.65, 0.65, 0.65, 1 ],
+                "pressedColor": [ 0.88, 0.88, 0.88, 1 ],
+                "disabledColor": [ 0.45, 0.45, 0.45, 1 ],
+                "rectTransform": {
+                    "pos": [ 0, 150 ],
+                    "size": [ 300, 100 ],
+                    "anchorMin": [ 0.5, 0.5 ],
+                    "anchorMax": [ 0.5, 0.5 ],
+                    "pivot": [ 0.5, 0.5 ]
+                },
+                "graphic": {
+                    "color": [ 1, 1, 1, 1 ],
+                    "depth": 0,
+                    "raycastTarget": true
+                },
+                "children": [
+                    {
+                        "name": "text",
+                        "type": "Image",
+                        "sprite": {
+                            "source": "Assets/Images/Text/text_totitle_1.png",
+                            "isTrimmed": true,
+                            "fitRtToSprite": {
+                            }
+                        },
+                        "rectTransform": {
+                            "pos": [ 0, 0 ],
+                            "size": [ 275, 75 ],
+                            "anchorMin": [ 0.5, 0.5 ],
+                            "anchorMax": [ 0.5, 0.5 ],
+                            "pivot": [ 0.5, 0.5 ]
+                        },
+                        "graphic": {
+                            "color": [ 1, 1, 1, 1 ],
+                            "depth": 0,
+                            "raycastTarget": false
+                        }
+                    }
+                ]
+            },
+            {
+                "name": "QuitApplicationButton",
+                "type": "Button",
+                "onClick": {
+                    "function": "OpenCanvas",
+                    "args": {
+                        "canvasName": "QuitConfirmationUI"
+                    }
+                },
+                "navigation": {
+                    "up": "ToTitleButton"
+                },
+                "sprite": {
+                    "source": "Assets/white.png"
+                },
+                "normalColor": [ 0.95, 0.95, 0.95, 1 ],
+                "hoveredColor": [ 0.80, 0.80, 0.80, 1 ],
+                "selectedColor": [ 0.65, 0.65, 0.65, 1 ],
+                "pressedColor": [ 0.88, 0.88, 0.88, 1 ],
+                "disabledColor": [ 0.45, 0.45, 0.45, 1 ],
+                "rectTransform": {
+                    "pos": [ 0, 300 ],
+                    "size": [ 300, 100 ],
+                    "anchorMin": [ 0.5, 0.5 ],
+                    "anchorMax": [ 0.5, 0.5 ],
+                    "pivot": [ 0.5, 0.5 ]
+                },
+                "graphic": {
+                    "color": [ 1, 1, 1, 1 ],
+                    "depth": 0,
+                    "raycastTarget": true
+                },
+                "children": [
+                    {
+                        "name": "text",
+                        "type": "Image",
+                        "sprite": {
+                            "source": "Assets/Images/Text/text_quitgame.png",
+                            "isTrimmed": true,
+                            "fitRtToSprite": {
+                            }
+                        },
+                        "rectTransform": {
+                            "pos": [ 0, 0 ],
+                            "size": [ 275, 75 ],
+                            "anchorMin": [ 0.5, 0.5 ],
+                            "anchorMax": [ 0.5, 0.5 ],
+                            "pivot": [ 0.5, 0.5 ]
+                        },
+                        "graphic": {
+                            "color": [ 1, 1, 1, 1 ],
+                            "depth": 0,
+                            "raycastTarget": false
+                        }
+                    }
+                ]
             }
         ]
     }

@@ -3,7 +3,7 @@
 		"isPlayer": true,
 		"maxHealth": 150.0,
 		"walkSpeed": 120.0,
-		"runSpeed": 150.0,
+		"runSpeed": 400.0,
 		"hitBoxX": 40.0,
 		"hitBoxY": 180.0,
 		"hitBoxZ": 40.0,
@@ -51,7 +51,7 @@
 		},
 		{
 			"moveId": "attack-normal-1",
-			"textName": "text_shageki",
+			"textName": "text_0",
 			"duration": 0.6,
 			"type": "Attack",
 			"params": {
@@ -76,7 +76,7 @@
 		},
 		{
 			"moveId": "guard",
-			"textName": "text_guard",
+			"textName": "text_3",
 			"type": "Guard",
 			"transitions": [
 				{
@@ -93,7 +93,7 @@
 		},
 		{
 			"moveId": "attack-guard",
-			"textName": "text_guard-attack",
+			"textName": "text_2",
 			"duration": 1.5,
 			"staminaCost": 15,
 			"type": "Attack",
@@ -122,7 +122,7 @@
 		},
 		{
 			"moveId": "attack-normal-2",
-			"textName": "text_shageki",
+			"textName": "text_1",
 			"duration": 0.6,
 			"staminaCost": 10,
 			"type": "Attack",
@@ -148,7 +148,7 @@
 		},
 		{// 通常コンボの3段目(フィニッシュ射撃)
 			"moveId": "attack-normal-3",
-			"textName": "text_shageki-finish",
+			"textName": "text_1",
 			"duration": 1.8,
 			"staminaCost": 15, // 消費するスタミナ量
 			"type": "Attack",
@@ -167,15 +167,15 @@
 		},
 		{// 回避
 			"moveId": "rolling",
-			"textName": "text_rolling",
-			"duration": 1.5,
+			"textName": "text_4",
+			"duration": 0.8,
 			"staminaCost": 40, // 消費するスタミナ量
 			"type": "Rolling",
 			"params": {
 				"animationName": "Rolling",
 				"invincibleStart": 0.2,
 				"invincibleEnd": 0.8,
-				"moveSpeed": 300
+				"moveSpeed": 200
 			},
 			"transitions": [
 				{

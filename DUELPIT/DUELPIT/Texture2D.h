@@ -11,6 +11,7 @@ private:
     ComPtr<ID3D12Resource>          m_uploadBuffer;       // アップロードバッファ
     ComPtr<ID3D12DescriptorHeap>    m_descriptorHeap;     // ディスクリプタヒープ
 	uint32_t                        m_bindlessIndex;      // BindlessHeapに登録されたテクスチャのインデックス
+    Rect                            m_alphaBounds;
 
 public:
     // デフォルトコンストラクタ
@@ -29,6 +30,12 @@ public:
 	void SetBindlessIndex(uint32_t index) { m_bindlessIndex = index; }
 
 	uint32_t GetBindlessIndex() const { return m_bindlessIndex; }
+
+    // 透明部分を除いた範囲を設定する
+    void SetAlphaBounds(const Rect& alphaBounds) { m_alphaBounds = alphaBounds; }
+
+    // 透明部分を除いた範囲を取得する
+    const Rect& GetAlphaBounds() const { return m_alphaBounds; }
 
     // ディスクリプタヒープを取得します。
     ID3D12DescriptorHeap* GetDescriptorHeap() const { return m_descriptorHeap.Get(); }

@@ -52,6 +52,23 @@ Sprite* Sprite::Create(Texture2D* texture, const Rect& rect, const Vector2& pivo
     return sprite;
 }
 
+Sprite* Sprite::CreateTrimmed(Texture2D* texture, const Vector2& pivot, float pixelsPerUnitX, float pixelsPerUnitY)
+{
+    if (!texture)
+    {
+        return nullptr;
+    }
+
+    const Rect& alphaBounds = texture->GetAlphaBounds();
+
+    // 全て透明な画像の場合はスプライトを作成しない
+    if (alphaBounds.width <= 0.0f || alphaBounds.height <= 0.0f)
+    {
+        return nullptr;
+    }
+
+    return Sprite::Create(texture, alphaBounds, pivot, pixelsPerUnitX, pixelsPerUnitY);
+}
 
 void Sprite::CalcBoundingRect(const Vector2 vertices[], int vertexCount, Vector2& minPoint, Vector2& maxPoint)
 {

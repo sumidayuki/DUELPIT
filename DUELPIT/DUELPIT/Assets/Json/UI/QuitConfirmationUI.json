@@ -1,0 +1,164 @@
+{
+    "canvas": {
+        "renderMode": "ScreenSpaceOverlay",
+        "canvasMode": "Interactive",
+        "firstSelected": "",
+        "sortingOrder": 0,
+        "pauseGame": true,
+        "elements": [
+            {
+                "name": "Background",
+                "type": "Image",
+                "sprite": {
+                    "source": "Assets/Mini_background.png"
+                },
+                "rectTransform": {
+                    "pos": [ 0, 0 ],
+                    "size": [ 960, 540 ],
+                    "anchorMin": [ 0.5, 0.5 ],
+                    "anchorMax": [ 0.5, 0.5 ],
+                    "pivot": [ 0.5, 0.5 ]
+                },
+                "graphic": {
+                    "color": [ 1, 1, 1, 1 ],
+                    "depth": 0,
+                    "raycastTarget": false
+                }
+            },
+            {
+                "name": "QuitConfirmText",
+                "type": "Image",
+                "sprite": {
+                    "source": "Assets/Images/Text/text_quitconfirm.png",
+                    "isTrimmed": true,
+                    "fitRtToSprite": {
+                    }
+                },
+                "rectTransform": {
+                    "pos": [ 0, -150 ],
+                    "size": [ 850, 200 ],
+                    "anchorMin": [ 0.5, 0.5 ],
+                    "anchorMax": [ 0.5, 0.5 ],
+                    "pivot": [ 0.5, 0.5 ]
+                },
+                "graphic": {
+                    "color": [ 1, 1, 1, 1 ],
+                    "depth": 0,
+                    "raycastTarget": false
+                }
+            },
+            {
+                "name": "YesButton",
+                "type": "Button",
+                "onClick": {
+                    "function": "QuitApplication",
+                    "args": {
+                    }
+                },
+                "navigation": {
+                    "right": "NoButton"
+                },
+                "sprite": {
+                    "source": "Assets/white.png"
+                },
+                "normalColor": [ 0.95, 0.95, 0.95, 1 ],
+                "hoveredColor": [ 0.80, 0.80, 0.80, 1 ],
+                "selectedColor": [ 0.65, 0.65, 0.65, 1 ],
+                "pressedColor": [ 0.88, 0.88, 0.88, 1 ],
+                "disabledColor": [ 0.45, 0.45, 0.45, 1 ],
+                "rectTransform": {
+                    "pos": [ -200, 100 ],
+                    "size": [ 300, 100 ],
+                    "anchorMin": [ 0.5, 0.5 ],
+                    "anchorMax": [ 0.5, 0.5 ],
+                    "pivot": [ 0.5, 0.5 ]
+                },
+                "graphic": {
+                    "color": [ 1, 1, 1, 1 ],
+                    "depth": 0,
+                    "raycastTarget": true
+                },
+                "children": [
+                    {
+                        "name": "text",
+                        "type": "Image",
+                        "sprite": {
+                            "source": "Assets/Images/Text/text_yes.png",
+                            "isTrimmed": true,
+                            "fitRtToSprite": {
+                            }
+                        },
+                        "rectTransform": {
+                            "pos": [ 0, 0 ],
+                            "size": [ 275, 75 ],
+                            "anchorMin": [ 0.5, 0.5 ],
+                            "anchorMax": [ 0.5, 0.5 ],
+                            "pivot": [ 0.5, 0.5 ]
+                        },
+                        "graphic": {
+                            "color": [ 1, 1, 1, 1 ],
+                            "depth": 0,
+                            "raycastTarget": false
+                        }
+                    }
+                ]
+            },
+            {
+                "name": "NoButton",
+                "type": "Button",
+                "onClick": {
+                    "function": "CloseCanvas",
+                    "args": {
+                    }
+                },
+                "navigation": {
+                    "left": "YesButton"
+                },
+                "sprite": {
+                    "source": "Assets/white.png"
+                },
+                "normalColor": [ 0.95, 0.95, 0.95, 1 ],
+                "hoveredColor": [ 0.80, 0.80, 0.80, 1 ],
+                "selectedColor": [ 0.65, 0.65, 0.65, 1 ],
+                "pressedColor": [ 0.88, 0.88, 0.88, 1 ],
+                "disabledColor": [ 0.45, 0.45, 0.45, 1 ],
+                "rectTransform": {
+                    "pos": [ 200, 100 ],
+                    "size": [ 300, 100 ],
+                    "anchorMin": [ 0.5, 0.5 ],
+                    "anchorMax": [ 0.5, 0.5 ],
+                    "pivot": [ 0.5, 0.5 ]
+                },
+                "graphic": {
+                    "color": [ 1, 1, 1, 1 ],
+                    "depth": 0,
+                    "raycastTarget": true
+                },
+                "children": [
+                    {
+                        "name": "text",
+                        "type": "Image",
+                        "sprite": {
+                            "source": "Assets/Images/Text/text_no.png",
+                            "isTrimmed": true,
+                            "fitRtToSprite": {
+                            }
+                        },
+                        "rectTransform": {
+                            "pos": [ 0, 0 ],
+                            "size": [ 275, 75 ],
+                            "anchorMin": [ 0.5, 0.5 ],
+                            "anchorMax": [ 0.5, 0.5 ],
+                            "pivot": [ 0.5, 0.5 ]
+                        },
+                        "graphic": {
+                            "color": [ 1, 1, 1, 1 ],
+                            "depth": 0,
+                            "raycastTarget": false
+                        }
+                    }
+                ]
+            }
+        ]
+    }
+}

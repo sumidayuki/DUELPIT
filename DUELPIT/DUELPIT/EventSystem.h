@@ -2,7 +2,18 @@
 
 struct EventSystem : IComponentData
 {
-	Entity currentHovered  = { (EntitySize)-1 };
-	Entity currentPressed  = { (EntitySize)-1 };
-	Entity currentSelected = { (EntitySize)-1 };
+	// マウスカーソルが重なっているUI
+	Entity currentHovered = INVALID_ENTITY;
+
+	// マウスで押されているUI
+	Entity currentPressed = INVALID_ENTITY;
+
+	// キーボード・コントローラーで選択されているUI
+	Entity currentSelected = INVALID_ENTITY;
+
+	// クリックされたUI
+	Entity clickedEntity = INVALID_ENTITY;
+
+	// 決定入力されたUI
+	Entity submittedEntity = INVALID_ENTITY;
 };

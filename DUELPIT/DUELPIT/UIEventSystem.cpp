@@ -1,3 +1,4 @@
+
 #include "UIEventSystem.h"
 #include "InputDeviceType.h"
 
@@ -32,13 +33,20 @@ void UIEventSystem::RaycastPointer(World& world)
 
 	// ウィンドウを取得
 	Windows::NativeWindow* win = Application::GetGameWindow();
-	
+
+	if (!win)
+	{
+		m_eventSystem->currentHovered = INVALID_ENTITY;
+		m_eventSystem->currentPressed = INVALID_ENTITY;
+		return;
+	}
+
 	// クライアントサイズ
 	Vector2Int clientSize = win->GetClientSize();
 
 	if (clientSize.x > 0 && clientSize.y > 0)
 	{
-		// 表示されている画面内のマウス位置を計算
+		// クライアント座標をゲーム画面の座標に変換
 		mx = mx * (float)Screen::GetWidth() / (float)clientSize.x;
 		my = my * (float)Screen::GetHeight() / (float)clientSize.y;
 	}
@@ -46,36 +54,51 @@ void UIEventSystem::RaycastPointer(World& world)
 	// ヒット判定
 	HitRecord bestHit;
 
-	View<Canvas> canvasView(world);
+	UIManager* uiManager = UIManager::GetInstance();
 
-	for (auto [canvasEntity, canvas] : canvasView)
+	if (uiManager && uiManager->HasOpenCanvas())
 	{
-		// 現時点ではOverlayのみ
-		if (canvas.renderMode != RenderMode::ScreenSpaceOverlay)
-		{
-			continue;
-		}
+		// 最前面のCanvasを入力対象にする
+		Entity canvasEntity = uiManager->GetCanvasStack().back();
+		Canvas* canvas = world.GetComponent<Canvas>(canvasEntity);
 
-		// 入力対象ではないCanvasは無視
-		if (canvas.canvasMode == UICanvasMode::HUD)
+		if (canvas && canvas->renderMode == RenderMode::ScreenSpaceOverlay && canvas->canvasMode != UICanvasMode::HUD)
 		{
-			continue;
+			RaycastChildren(world, canvasEntity, canvas->sortingOrder, mx, my, bestHit);
 		}
-
-		RaycastChildren(world, canvasEntity, canvas.sortingOrder, mx, my, bestHit);
 	}
 
-	// ホバー中
+	// ホバー中のUI
 	m_eventSystem->currentHovered = bestHit.entity;
 
-	// 押した時の判定
+	// マウスの押下状態
 	bool mouseDown = Mouse::GetButtonState(MouseButton::Left).IsPressed();
+	bool mousePressed = Mouse::GetButtonState(MouseButton::Left).WasPressedThisFrame();
+	bool mouseReleased = Mouse::GetButtonState(MouseButton::Left).WasReleasedThisFrame();
 
-	if (mouseDown && bestHit.entity != INVALID_ENTITY)
+	// 押した瞬間のUIを記録
+	if (mousePressed)
 	{
 		m_eventSystem->currentPressed = bestHit.entity;
 	}
-	else
+
+	// 押下中は最初に押したUIを保持する
+	if (m_eventSystem->currentPressed != INVALID_ENTITY && !world.IsAlive(m_eventSystem->currentPressed))
+	{
+		m_eventSystem->currentPressed = INVALID_ENTITY;
+	}
+
+	// マウスを離したとき、押したUIと同じUI上ならクリック成立
+	if (mouseReleased)
+	{
+		if (m_eventSystem->currentPressed != INVALID_ENTITY && m_eventSystem->currentPressed == bestHit.entity)
+		{
+			m_eventSystem->clickedEntity = m_eventSystem->currentPressed;
+		}
+
+		m_eventSystem->currentPressed = INVALID_ENTITY;
+	}
+	else if (!mouseDown && !mousePressed)
 	{
 		m_eventSystem->currentPressed = INVALID_ENTITY;
 	}
@@ -85,7 +108,21 @@ void UIEventSystem::ProcessControllerNavigation(World& world)
 {
 	const Gamepad* gamepad = InputManager::GetGamepad(0);
 
+	if (!gamepad)
+	{
+		return;
+	}
+
+	UIManager* uiManager = UIManager::GetInstance();
+
+	if (!uiManager || !uiManager->HasOpenCanvas())
+	{
+		m_eventSystem->currentSelected = INVALID_ENTITY;
+		return;
+	}
+
 	Entity current = m_eventSystem->currentSelected;
+
 	if (current == INVALID_ENTITY)
 	{
 		return;
@@ -94,53 +131,60 @@ void UIEventSystem::ProcessControllerNavigation(World& world)
 	if (!world.IsAlive(current))
 	{
 		m_eventSystem->currentSelected = INVALID_ENTITY;
-
 		return;
 	}
 
-	UIManager* ins = UIManager::GetInstance();
-	uint64_t canvasID = HashString(ins->GetCurrentCanvas().name.c_str());
+	// 最前面のCanvasを操作対象にする
+	Entity canvasEntity = uiManager->GetCanvasStack().back();
+	Canvas* canvas = world.GetComponent<Canvas>(canvasEntity);
+
+	if (!canvas || canvas->canvasMode == UICanvasMode::HUD)
+	{
+		m_eventSystem->currentSelected = INVALID_ENTITY;
+		return;
+	}
 
 	Button* button = world.GetComponent<Button>(current);
 
-	if (!button)
-	{
-		return;
-	}
-
-	if (button->state == UIButtonState::Disabled)
+	if (!button || button->state == UIButtonState::Disabled)
 	{
 		return;
 	}
 
 	UINavigation* navigation = world.GetComponent<UINavigation>(current);
+
 	if (!navigation)
 	{
 		return;
 	}
 
+	uint64_t canvasID = HashString(canvasEntity.name.c_str());
+
 	// 上
 	if (gamepad->LeftStick().Up().WasPressedThisFrame())
 	{
-		MoveSelection(world, ins->GetUIObject(canvasID, navigation->up));
+		MoveSelection(world, uiManager->GetUIObject(canvasID, navigation->up));
 		return;
 	}
+
 	// 下
 	if (gamepad->LeftStick().Down().WasPressedThisFrame())
 	{
-		MoveSelection(world, ins->GetUIObject(canvasID, navigation->down));
+		MoveSelection(world, uiManager->GetUIObject(canvasID, navigation->down));
 		return;
 	}
+
 	// 左
 	if (gamepad->LeftStick().Left().WasPressedThisFrame())
 	{
-		MoveSelection(world, ins->GetUIObject(canvasID, navigation->left));
+		MoveSelection(world, uiManager->GetUIObject(canvasID, navigation->left));
 		return;
 	}
+
 	// 右
 	if (gamepad->LeftStick().Right().WasPressedThisFrame())
 	{
-		MoveSelection(world, ins->GetUIObject(canvasID, navigation->right));
+		MoveSelection(world, uiManager->GetUIObject(canvasID, navigation->right));
 		return;
 	}
 }
@@ -149,12 +193,21 @@ void UIEventSystem::RaycastChildren(World& world, Entity parent, int sortingOrde
 {
 	Transform* parentTransform = world.GetComponent<Transform>(parent);
 
+	if (!parentTransform)
+	{
+		return;
+	}
+
 	int childCount = TransformAPI::GetChildCount(parentTransform);
 
 	for (int i = 0; i < childCount; ++i)
 	{
 		Transform* childTransform = TransformAPI::GetChild(parentTransform, i);
 
+		if (!childTransform)
+		{
+			continue;
+		}
 
 		Entity childEntity = childTransform->entity;
 
@@ -164,12 +217,12 @@ void UIEventSystem::RaycastChildren(World& world, Entity parent, int sortingOrde
 		}
 
 		RectTransform* rect = world.GetComponent<RectTransform>(childEntity);
-
 		UIGraphic* graphic = world.GetComponent<UIGraphic>(childEntity);
 
 		if (rect && graphic && graphic->isEnabled && graphic->raycastTarget)
 		{
-			if (mx >= rect->rectMin.x && mx <= rect->rectMax.x && my >= rect->rectMin.y && my <= rect->rectMax.y)
+			if (mx >= rect->rectMin.x && mx <= rect->rectMax.x &&
+				my >= rect->rectMin.y && my <= rect->rectMax.y)
 			{
 				if (graphic->depth > bestHit.depth ||
 					(graphic->depth == bestHit.depth &&
@@ -189,29 +242,15 @@ void UIEventSystem::RaycastChildren(World& world, Entity parent, int sortingOrde
 
 void UIEventSystem::MoveSelection(World& world, Entity target)
 {
-	if (target == INVALID_ENTITY)
-	{
-		return;
-	}
-
-	if (!world.IsAlive(target))
+	if (target == INVALID_ENTITY || !world.IsAlive(target))
 	{
 		return;
 	}
 
 	UINavigation* navigation = world.GetComponent<UINavigation>(target);
-	if (!navigation)
-	{
-		return;
-	}
-
 	Button* button = world.GetComponent<Button>(target);
-	if (!button)
-	{
-		return;
-	}
 
-	if (button->state == UIButtonState::Disabled)
+	if (!navigation || !button || button->state == UIButtonState::Disabled)
 	{
 		return;
 	}
@@ -228,7 +267,7 @@ void UIEventSystem::Start(World& world)
 
 	for (auto [entity, eventSystem] : view)
 	{
-		if (m_eventSystem == nullptr)
+		if (!m_eventSystem)
 		{
 			m_eventSystem = &eventSystem;
 		}
@@ -240,7 +279,7 @@ void UIEventSystem::Start(World& world)
 	}
 
 	// イベントシステムの作成
-	if (m_eventSystem == nullptr)
+	if (!m_eventSystem)
 	{
 		Entity entity = world.CreateEntity("EventSystem", Layers::UI);
 		world.AddComponent<EventSystem>(entity, EventSystem{});
@@ -255,8 +294,37 @@ void UIEventSystem::Update(World& world)
 		return;
 	}
 
+	// イベントは毎フレームリセットする
+	m_eventSystem->clickedEntity = INVALID_ENTITY;
+	m_eventSystem->submittedEntity = INVALID_ENTITY;
+
 	if (SceneManager::GetCurrentScene()->GetGameMode() == GameMode::Game)
 	{
+		m_eventSystem->currentHovered = INVALID_ENTITY;
+		m_eventSystem->currentPressed = INVALID_ENTITY;
+		m_eventSystem->currentSelected = INVALID_ENTITY;
+		return;
+	}
+
+	UIManager* uiManager = UIManager::GetInstance();
+
+	if (!uiManager || !uiManager->HasOpenCanvas())
+	{
+		m_eventSystem->currentHovered = INVALID_ENTITY;
+		m_eventSystem->currentPressed = INVALID_ENTITY;
+		m_eventSystem->currentSelected = INVALID_ENTITY;
+		return;
+	}
+
+	// 最前面のCanvasを確認する
+	Entity canvasEntity = uiManager->GetCanvasStack().back();
+	Canvas* canvas = world.GetComponent<Canvas>(canvasEntity);
+
+	if (!canvas)
+	{
+		m_eventSystem->currentHovered = INVALID_ENTITY;
+		m_eventSystem->currentPressed = INVALID_ENTITY;
+		m_eventSystem->currentSelected = INVALID_ENTITY;
 		return;
 	}
 
@@ -267,41 +335,62 @@ void UIEventSystem::Update(World& world)
 	{
 		if (currentDevice == InputDeviceType::Keyboard_Mouse)
 		{
-			// マウス操作になったらSelectedを消す
+			// マウス操作になったら選択を解除
 			SetSelected(INVALID_ENTITY);
 		}
 		else if (currentDevice == InputDeviceType::Gamepad)
 		{
-			// コントローラーになったら現在のCanvasのfirstSelectedを選択
-			UIManager* uiManager = UIManager::GetInstance();
+			// コントローラー操作になったらfirstSelectedを選択
+			Entity firstSelected = INVALID_ENTITY;
 
-			Entity canvas = uiManager->GetCurrentCanvas();
-
-			if (canvas != INVALID_ENTITY)
+			if (!canvas->firstSelected)
 			{
-				Canvas* canvasData = world.GetComponent<Canvas>(canvas);
+				firstSelected = uiManager->GetUIObject(HashString(canvasEntity.name.c_str()), canvas->firstSelected);
+			}
 
-				if (canvasData && canvasData->firstSelected != INVALID_ENTITY)
-				{
-					SetSelected(canvasData->firstSelected);
-				}
+			if (firstSelected != INVALID_ENTITY && world.IsAlive(firstSelected))
+			{
+				SetSelected(firstSelected);
+			}
+			else
+			{
+				SetSelected(INVALID_ENTITY);
 			}
 		}
 
 		m_previousInputDeviceType = currentDevice;
 	}
 
-	switch (InputManager::GetCurrentInputDeviceType())
+	switch (currentDevice)
 	{
 	case InputDeviceType::Keyboard_Mouse:
-		
 		RaycastPointer(world);
 		break;
 
 	case InputDeviceType::Gamepad:
-
+	{
 		ProcessControllerNavigation(world);
+
+		const Gamepad* gamepad = InputManager::GetGamepad(0);
+
+		// 決定入力されたUIを通知
+		if (gamepad && gamepad->A().WasPressedThisFrame())
+		{
+			Entity selected = m_eventSystem->currentSelected;
+
+			if (selected != INVALID_ENTITY && world.IsAlive(selected))
+			{
+				Button* button = world.GetComponent<Button>(selected);
+
+				if (button && button->state != UIButtonState::Disabled)
+				{
+					m_eventSystem->submittedEntity = selected;
+				}
+			}
+		}
+
 		break;
+	}
 
 	default:
 		break;

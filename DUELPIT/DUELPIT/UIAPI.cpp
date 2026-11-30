@@ -1,29 +1,8 @@
 #include "UIAPI.h"
+#include "UILayout.h"
 
 namespace UIAPI
 {
-	void SetSprite(Image* uiImage, Sprite* sprite)
-	{
-		uiImage->sprite = sprite;
-	}
-
-	void SetEnableCanvas(World& world, Entity canvas, bool isEnable)
-	{
-		Transform* transform = world.GetComponent<Transform>(canvas);
-		transform->isActive = isEnable;
-	}
-
-	bool IsCanvasEnabled(World& world, Entity canvas)
-	{
-		Transform* transform = world.GetComponent<Transform>(canvas);
-		return transform->isActive;
-	}
-
-	Entity CreateLayout(World& world, const std::string& layoutPath, Entity parentEntity, LayerMask layer)
-	{
-		UILayout* layout = AssetManager::GetInstance()->GetAsset<UILayout>(AssetType::UILayout, StringToWString(layoutPath));
-	}
-
 	Entity CreateCanvas(World& world, RenderMode mode, int sortingOrder)
 	{
 		Entity e = world.CreateEntity("Canvas");
@@ -94,7 +73,7 @@ namespace UIAPI
 		return e;
 	}
 
-	static Entity CreateUIChild(World& world, Entity canvasEntity, const char* name, const RectTransform& rect, const UIGraphic& graphic)
+	static Entity CreateUIChild(World& world, Entity canvasEntity, const char* name, const RectTransform& rect, const UIGraphic& graphic, bool addGraphic = true)
 	{
 		Entity e = world.CreateEntity(name);
 		Transform* parentTransform = world.GetComponent<Transform>(canvasEntity);
@@ -123,7 +102,12 @@ namespace UIAPI
 			}
 		}
 		world.AddComponent<RectTransform>(e, rect);
-		world.AddComponent<UIGraphic>(e, graphic);
+
+		if (addGraphic)
+		{
+			world.AddComponent<UIGraphic>(e, graphic);
+		}
+
 		return e;
 	}
 
@@ -198,6 +182,159 @@ namespace UIAPI
 	{
 		Entity e = CreateUIChild(world, canvasEntity, name.c_str(), rect, graphic);
 		world.AddComponent<Slider>(e, slider);
+		return e;
+	}
+
+	void SetSprite(Image* uiImage, Sprite* sprite)
+	{
+		if (!uiImage)
+		{
+			return;
+		}
+
+		uiImage->sprite = sprite;
+	}
+
+	void SetEnableCanvas(World& world, Entity canvas, bool isEnable)
+	{
+		Transform* transform = world.GetComponent<Transform>(canvas);
+		if (transform)
+		{
+			transform->isActive = isEnable;
+		}
+	}
+
+	bool IsCanvasEnabled(World& world, Entity canvas)
+	{
+		Transform* transform = world.GetComponent<Transform>(canvas);
+
+		return transform && transform->isActive;
+	}
+
+	Entity CreateLayout(World& world, const std::wstring& layoutPath, Entity parentEntity, LayerMask layer, bool isEnable)
+	{
+		UILayout* layout = AssetManager::GetInstance()->GetAsset<UILayout>(AssetType::UILayout, layoutPath);
+		if (!layout)
+		{
+			return INVALID_ENTITY;
+		}
+
+		const CanvasData* canvasData = layout->GetCanvasData();
+		if (!canvasData)
+		{
+			return INVALID_ENTITY;
+		}
+
+		Entity canvas = CreateCanvas(world, canvasData->name, canvasData->canvas);
+		if (canvas == INVALID_ENTITY)
+		{
+			return INVALID_ENTITY;
+		}
+
+		UIManager::GetInstance()->AddCanvas(canvas, HashString(canvasData->name.c_str()));
+
+		// Canvas の有効状態を設定
+		if (isEnable)
+		{
+			UIManager::GetInstance()->OpenCanvas(world, HashString(canvasData->name.c_str()));
+		}
+		else
+		{
+			UIAPI::SetEnableCanvas(world, canvas, false);
+		}
+
+		// UI 要素を生成
+		for (const auto& element : canvasData->uiElements)
+		{
+			if (!element)
+			{
+				continue;
+			}
+
+			CreateUIElementRecursive(world, canvas, HashString(canvasData->name.c_str()), element.get(), layer);
+		}
+
+		// 生成した Canvas を返す
+		return canvas;
+	}
+
+	Entity CreateUIElementRecursive(World& world, Entity parentEntity, uint64_t canvasID, UIElement* element, LayerMask layer)
+	{
+		if (!element || !element->component || !element->rectTransform)
+		{
+			return INVALID_ENTITY;
+		}
+
+		Entity e = INVALID_ENTITY;
+
+		// Image
+		if (const Image* image = std::get_if<Image>(element->component.get()))
+		{
+			if (!element->graphic)
+			{
+				return INVALID_ENTITY;
+			}
+
+			e = CreateImage(world, element->name, parentEntity, *element->rectTransform, *element->graphic, *image);
+		}
+		// Button
+		else if (const Button* button = std::get_if<Button>(element->component.get()))
+		{
+			if (!element->graphic)
+			{
+				return INVALID_ENTITY;
+			}
+
+			e = CreateButton(world, element->name, parentEntity, *element->rectTransform, *element->graphic, *button);
+		}
+		// Slider
+		else if (const Slider* slider = std::get_if<Slider>(element->component.get()))
+		{
+			if (!element->graphic)
+			{
+				return INVALID_ENTITY;
+			}
+
+			e = CreateSlider(world, element->name, parentEntity, *element->rectTransform, *element->graphic, *slider);
+		}
+		// VerticalLayoutGroup
+		else if (const VerticalLayoutGroup* vlg = std::get_if<VerticalLayoutGroup>(element->component.get()))
+		{
+			UIGraphic graphic;
+			if (element->graphic)
+			{
+				graphic = *element->graphic;
+			}
+
+			e = CreateUIChild(world, parentEntity, element->name.c_str(), *element->rectTransform, graphic, false);
+			if (e != INVALID_ENTITY)
+			{
+				world.AddComponent<VerticalLayoutGroup>(e, *vlg);
+			}
+		}
+
+		if (e == INVALID_ENTITY)
+		{
+			return INVALID_ENTITY;
+		}
+
+		// ナビゲーション設定
+		if (element->navigation)
+		{
+			world.AddComponent<UINavigation>(e, *element->navigation);
+		}
+
+		UIManager::GetInstance()->AddUIObject(e, canvasID, HashString(element->name.c_str()));
+
+		// 子要素を再帰的に生成
+		for (const auto& child : element->children)
+		{
+			if (child)
+			{
+				CreateUIElementRecursive(world, e, canvasID, child.get(), layer);
+			}
+		}
+
 		return e;
 	}
 }

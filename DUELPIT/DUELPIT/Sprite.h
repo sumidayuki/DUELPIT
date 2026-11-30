@@ -65,8 +65,13 @@ public:
     /// <returns></returns>
     static Sprite* Create(Texture2D* texture, const Rect& rect, const Vector2& pivot, float pixelsPerUnitX, float pixelsPerUnitY);
 
+    // 透明部分を除いた範囲からスプライトを作成する
+    static Sprite* CreateTrimmed(Texture2D* texture, const Vector2& pivot, float pixelsPerUnitX, float pixelsPerUnitY);
+
     // 関連付けられたテクスチャを取得します。
     Texture2D* GetTexture() const { return m_texture.Get(); }
+
+    void SetTexture(Texture2D* texture) { m_texture = texture; }
 
     // テクスチャ矩形を取得します。
     const Rect& GetRect() const { return m_rect; }

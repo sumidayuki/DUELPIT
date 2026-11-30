@@ -11,14 +11,13 @@ TitleScene::TitleScene()
 bool TitleScene::Load()
 {
 	AssetManager::GetInstance()->LoadAsset(AssetType::Texture, L"Assets/White.png");
+	AssetManager::GetInstance()->LoadAsset(AssetType::Texture, L"Assets/white.png");
 	AssetManager::GetInstance()->LoadAsset(AssetType::Texture, L"Assets/Title.png");
 	AssetManager::GetInstance()->LoadAsset(AssetType::Texture, L"Assets/Title_Text.png");
 	AssetManager::GetInstance()->LoadAsset(AssetType::Audio, L"Assets/Audio/BGM/title.wav");
+	AssetManager::GetInstance()->LoadAsset(AssetType::UILayout, L"Assets/Json/UI/TitleSceneUI.json");
 
-	UILayoutImporter importer;
-	importer.Import(L"Assets/Json/UI/TitleSceneUI.json", m_world);
-
-	UIManager::GetInstance()->ShowCanvas(m_world, HashString("TitleSceneUI"));
+	UIAPI::CreateLayout(m_world, L"Assets/Json/UI/TitleSceneUI.json", INVALID_ENTITY, Layers::UI, true);
 
 	return true;
 }

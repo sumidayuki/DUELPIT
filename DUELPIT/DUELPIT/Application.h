@@ -11,7 +11,10 @@ private:
  	static inline Windows::NativeWindow* m_gameWindow;
 
 	// ワーカースレッド実行中は true
-	static inline bool m_isRunning;
+	static inline std::atomic<bool> m_isRunning;
+
+	// メインスレッドのID
+	static inline DWORD m_mainThreadId;
 
 	static inline SceneManager* m_sceneManager;
 
@@ -23,6 +26,8 @@ public:
 	static void Run();
 	
 	static void Shutdown();
+
+	static void QuitApplication();
 
 	// ゲームウィンドウを取得します。
 	static Windows::NativeWindow* GetGameWindow() { return m_gameWindow; }

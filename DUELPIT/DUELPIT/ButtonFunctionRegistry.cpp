@@ -10,6 +10,31 @@ ButtonFunctionRegistry::ButtonFunctionRegistry()
 			SceneManager::ChangeScene(sceneName);
 		}
 	);
+
+	RegisterFunction(
+		"OpenCanvas",
+		[](const Json& args)
+		{
+			const std::string& canvasName = args.value("canvasName", "");
+			UIManager::GetInstance()->OpenCanvas(SceneManager::GetCurrentScene()->GetWorld(), HashString(canvasName.c_str()));
+		}
+	);
+
+	RegisterFunction(
+		"CloseCanvas",
+		[](const Json& args)
+		{
+			UIManager::GetInstance()->CloseCanvas(SceneManager::GetCurrentScene()->GetWorld());
+		}
+	);
+
+	RegisterFunction(
+		"QuitApplication",
+		[](const Json& args)
+		{
+			Application::QuitApplication();
+		}
+	);
 }
 
 void ButtonFunctionRegistry::RegisterFunction(const std::string& name, const std::function<void(const Json&)>& function)

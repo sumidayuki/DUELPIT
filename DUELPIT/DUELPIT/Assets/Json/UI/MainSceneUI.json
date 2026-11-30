@@ -1,7 +1,7 @@
 {
     "canvas": {
         "renderMode": "ScreenSpaceOverlay",
-        "canvasMoce": "HUD",
+        "canvasMode": "HUD",
         "pauseGame": false,
         "interactive": false,
         "sortingOrder": 0,
@@ -9,13 +9,17 @@
             {
                 "name": "Player_hp_bar",
                 "type": "Slider",
-                "background": "Assets/White.png",
+                "background": {
+                    "source": "Assets/White.png"
+                },
                 "backgroundColor": [ 1.0, 0.0, 0.0, 1 ],
-                "fill": "Assets/White.png",
+                "fill": {
+                    "source": "Assets/White.png"
+                },
                 "fillColor": [ 0, 1, 0, 1 ],
                 "initialValue": 100.0,
-                "leftToRight": true,
-                "rect": {
+                "isLeftToRight": true,
+                "rectTransform": {
                     "pos": [ -910, -490 ],
                     "size": [ 500, 50 ],
                     "anchorMin": [ 0.5, 0.5 ],
@@ -31,13 +35,17 @@
             {
                 "name": "Enemy_hp_bar",
                 "type": "Slider",
-                "background": "Assets/White.png",
+                "background": {
+                    "source": "Assets/White.png"
+                },
                 "backgroundColor": [ 1.0, 0.0, 0.0, 1 ],
-                "fill": "Assets/White.png",
+                "fill": {
+                    "source": "Assets/White.png"
+                },
                 "fillColor": [ 0, 1, 0, 1 ],
                 "initialValue": 100.0,
-                "leftToRight": false,
-                "rect": {
+                "isLeftToRight": false,
+                "rectTransform": {
                     "pos": [ 910, -490 ],
                     "size": [ 500, 50 ],
                     "anchorMin": [ 0.5, 0.5 ],
@@ -53,13 +61,17 @@
             {
                 "name": "PlayerStaminaBar",
                 "type": "Slider",
-                "background": "Assets/White.png",
+                "background": {
+                    "source": "Assets/White.png"
+                },
                 "backgroundColor": [ 1.0, 0.0, 0.0, 1 ],
-                "fill": "Assets/White.png",
+                "fill": {
+                    "source": "Assets/White.png"
+                },
                 "fillColor": [ 1, 1, 0, 1 ],
                 "initialValue": 100.0,
-                "leftToRight": true,
-                "rect": {
+                "isLeftToRight": true,
+                "rectTransform": {
                     "pos": [ -910, -435 ],
                     "size": [ 500, 20 ],
                     "anchorMin": [ 0.5, 0.5 ],
@@ -75,13 +87,17 @@
             {
                 "name": "Player_guard_bar",
                 "type": "Slider",
-                "background": "Assets/White.png",
+                "background": {
+                    "source": "Assets/White.png"
+                },
                 "backgroundColor": [ 1.0, 0.0, 0.0, 1 ],
-                "fill": "Assets/White.png",
+                "fill": {
+                    "source": "Assets/White.png"
+                },
                 "fillColor": [ 0, 0, 0.8, 1 ],
                 "initialValue": 100.0,
-                "leftToRight": true,
-                "rect": {
+                "isLeftToRight": true,
+                "rectTransform": {
                     "pos": [ -910, -410 ],
                     "size": [ 500, 20 ],
                     "anchorMin": [ 0.5, 0.5 ],
@@ -93,217 +109,6 @@
                     "depth": 0,
                     "raycastTarget": false
                 }
-            },
-            {
-                "name": "PlayerActionGuide",
-                "type": "VerticalLayoutGroup",
-                "spacing": 10,
-                "rectOffset": {
-                    "left": 0,
-                    "right": 0,
-                    "top": 0,
-                    "bottom": 0
-                },
-                "textAnchor": "UpperLeft",
-                "rect": {
-                    "pos": [ -880, -200 ],
-                    "size": [ 100, 100 ],
-                    "anchorMin": [ 0.5, 0.5 ],
-                    "anchorMax": [ 0.5, 0.5 ],
-                    "pivot": [ 0.0, 0.0 ]
-                },
-                "elements": [
-                    {
-                        "name": "text_shageki",
-                        "type": "Image",
-                        "source": "Assets/Images/Text/text_shageki.png",
-                        "rect": [ 0, 370, 850, 110 ],
-                        "rectT": {
-                            "pos": [ 100, 100 ],
-                            "size": [ 435, 55 ],
-                            "anchorMin": [ 0.5, 0.5 ],
-                            "anchorMax": [ 0.5, 0.5 ],
-                            "pivot": [ 0.5, 0.5 ]
-                        },
-                        "graphic": {
-                          "color": [ 1, 1, 1, 1 ],
-                          "depth": 0,
-                          "raycastTarget": false
-                        },
-                        "children": [
-                            {
-                                "name": "text_shageki_icon",
-                                "type": "Image",
-                                "source": "Assets/white.png",
-                                "rect": [ 0, 370, 850, 110 ],
-                                "rectT": {
-                                    "pos": [ 0, 0 ],
-                                    "size": [ 50, 50 ],
-                                    "anchorMin": [ 0.5, 0.5 ],
-                                    "anchorMax": [ 0.5, 0.5 ],
-                                    "pivot": [ 0.5, 0.5 ]
-                                },
-                                "graphic": {
-                                    "color": [ 1, 1, 1, 1 ],
-                                    "depth": 0,
-                                    "raycastTarget": false
-                                }
-                            }
-                        ]
-                    },
-                    {
-                        "name": "text_shageki-finish",
-                        "type": "Image",
-                        "source": "Assets/Images/Text/text_shageki-finish.png",
-                        "rect": [ 0, 370, 850, 110 ],
-                        "rectT": {
-                            "pos": [ 100, 100 ],
-                            "size": [ 435, 55 ],
-                            "anchorMin": [ 0.5, 0.5 ],
-                            "anchorMax": [ 0.5, 0.5 ],
-                            "pivot": [ 0.5, 0.5 ]
-                        },
-                        "graphic": {
-                            "color": [ 1, 1, 1, 1 ],
-                            "depth": 0,
-                            "raycastTarget": false
-                        },
-                        "children": [
-                            {
-                                "name": "text_shageki-finish_icon",
-                                "type": "Image",
-                                "source": "Assets/white.png",
-                                "rect": [ 0, 370, 850, 110 ],
-                                "rectT": {
-                                    "pos": [ 150, 0 ],
-                                    "size": [ 50, 50 ],
-                                    "anchorMin": [ 0.5, 0.5 ],
-                                    "anchorMax": [ 0.5, 0.5 ],
-                                    "pivot": [ 0.5, 0.5 ]
-                                },
-                                "graphic": {
-                                    "color": [ 1, 1, 1, 1 ],
-                                    "depth": 0,
-                                    "raycastTarget": false
-                                }
-                            }
-                        ]
-                    },
-                    {
-                        "name": "text_guard-attack",
-                        "type": "Image",
-                        "source": "Assets/Images/Text/text_guard-attack.png",
-                        "rect": [ 0, 370, 850, 110 ],
-                        "rectT": {
-                            "pos": [ 100, 100 ],
-                            "size": [ 435, 55 ],
-                            "anchorMin": [ 0.5, 0.5 ],
-                            "anchorMax": [ 0.5, 0.5 ],
-                            "pivot": [ 0.5, 0.5 ]
-                        },
-                        "graphic": {
-                            "color": [ 1, 1, 1, 1 ],
-                            "depth": 0,
-                            "raycastTarget": false
-                        },
-                        "children": [
-                            {
-                                "name": "text_guard-attack_icon",
-                                "type": "Image",
-                                "source": "Assets/white.png",
-                                "rect": [ 0, 370, 850, 110 ],
-                                "rectT": {
-                                    "pos": [ 200, 0 ],
-                                    "size": [ 50, 50 ],
-                                    "anchorMin": [ 0.5, 0.5 ],
-                                    "anchorMax": [ 0.5, 0.5 ],
-                                    "pivot": [ 0.5, 0.5 ]
-                                },
-                                "graphic": {
-                                    "color": [ 1, 1, 1, 1 ],
-                                    "depth": 0,
-                                    "raycastTarget": false
-                                }
-                            }
-                        ]
-                    },
-                    {
-                        "name": "text_guard",
-                        "type": "Image",
-                        "source": "Assets/Images/Text/text_guard.png",
-                        "rect": [ 0, 370, 850, 110 ],
-                        "rectT": {
-                            "pos": [ 100, 100 ],
-                            "size": [ 435, 55 ],
-                            "anchorMin": [ 0.5, 0.5 ],
-                            "anchorMax": [ 0.5, 0.5 ],
-                            "pivot": [ 0.5, 0.5 ]
-                        },
-                        "graphic": {
-                            "color": [ 1, 1, 1, 1 ],
-                            "depth": 0,
-                            "raycastTarget": false
-                        },
-                        "children": [
-                            {
-                                "name": "text_guard_icon",
-                                "type": "Image",
-                                "source": "Assets/white.png",
-                                "rect": [ 0, 370, 850, 110 ],
-                                "rectT": {
-                                    "pos": [ 0, 0 ],
-                                    "size": [ 50, 50 ],
-                                    "anchorMin": [ 0.5, 0.5 ],
-                                    "anchorMax": [ 0.5, 0.5 ],
-                                    "pivot": [ 0.5, 0.5 ]
-                                },
-                                "graphic": {
-                                    "color": [ 1, 1, 1, 1 ],
-                                    "depth": 0,
-                                    "raycastTarget": false
-                                }
-                            }
-                        ]
-                    },
-                    {
-                        "name": "text_rolling",
-                        "type": "Image",
-                        "source": "Assets/Images/Text/text_rolling.png",
-                        "rect": [ 0, 370, 850, 110 ],
-                        "rectT": {
-                            "pos": [ 100, 100 ],
-                            "size": [ 435, 55 ],
-                            "anchorMin": [ 0.5, 0.5 ],
-                            "anchorMax": [ 0.5, 0.5 ],
-                            "pivot": [ 0.5, 0.5 ]
-                        },
-                        "graphic": {
-                            "color": [ 1, 1, 1, 1 ],
-                            "depth": 0,
-                            "raycastTarget": false
-                        },
-                        "children": [
-                            {
-                                "name": "text_rolling_icon",
-                                "type": "Image",
-                                "source": "Assets/white.png",
-                                "rect": [ 0, 370, 850, 110 ],
-                                "rectT": {
-                                    "pos": [ 0, 0 ],
-                                    "size": [ 50, 50 ],
-                                    "anchorMin": [ 0.5, 0.5 ],
-                                    "anchorMax": [ 0.5, 0.5 ],
-                                    "pivot": [ 0.5, 0.5 ]
-                                },
-                                "graphic": {
-                                    "color": [ 1, 1, 1, 1 ],
-                                    "depth": 0,
-                                    "raycastTarget": false
-                                }
-                            }
-                        ]
-                    }
-                ]
             }
         ]
     }

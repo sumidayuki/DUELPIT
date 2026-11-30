@@ -4,13 +4,14 @@ struct CanvasData
 {
 	std::string name;
 	Canvas canvas;
-	std::vector<UIElement> uiElements;
+	std::vector<std::unique_ptr<UIElement>> uiElements;
 };
 
 // UI—v‘f‚ğ•\‚·\‘¢‘Ì
 struct UIElement
 {
 	std::string name;
+	std::string canvasName;
 	std::unique_ptr<UIGraphic> graphic;
 	std::unique_ptr<RectTransform> rectTransform;
 	std::unique_ptr<std::variant<std::monostate, Image, Button, Slider, VerticalLayoutGroup>> component;
@@ -30,4 +31,7 @@ private:
 
 public:
 	static UILayout* Create(CanvasData&& canvasData);
+
+public:
+	const CanvasData* GetCanvasData() const { return m_canvasData.get(); }
 };

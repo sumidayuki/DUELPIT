@@ -160,7 +160,7 @@ void AnimationSystem::Update(World& world)
 		float duration = animator.currentClip->GetDuration();
 
 		// ŽžŠÔ‚ðXV
-		animator.currentTime += Time::GetDeltaTime() * animator.currentClip->GetTicksPerSecond();
+		animator.currentTime += Time::GetDeltaTime() * animator.currentClip->GetTicksPerSecond() * animator.currentClip->GetTimeScale();
 		if (animator.currentTime >= duration)
 		{
 			if (animator.isLoop)
