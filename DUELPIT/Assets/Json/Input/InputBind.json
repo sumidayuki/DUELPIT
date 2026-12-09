@@ -1,0 +1,49 @@
+{
+	"InputBind": [
+		{
+			"InputKey": "MoveForward",
+			"Key": "w",
+			"Gamepad": ""
+		},
+		{
+			"InputKey": "MoveBackward",
+			"Key": "s",
+			"Gamepad": ""
+		},
+		{
+			"InputKey": "MoveLeft",
+			"Key": "a",
+			"Gamepad": ""
+		},
+		{
+			"InputKey": "MoveRight",
+			"Key": "d",
+			"Gamepad": ""
+		},
+		{
+			"InputKey": "Attack1",
+			"Key": "mouse_left",
+			"Gamepad": "gamepad_west"
+		},
+		{
+			"InputKey": "Attack2",
+			"Key": "mouse_right",
+			"Gamepad": "gamepad_east"
+		},
+		{
+			"InputKey": "Rolling",
+			"Key": "space",
+			"Gamepad": "gamepad_south"
+		},
+		{
+			"InputKey": "Dash",
+			"Key": "control",
+			"Gamepad": "gamepad_left_trigger"
+		},
+		{
+			"InputKey": "Guard",
+			"Key": "shift",
+			"Gamepad": "gamepad_left_shoulder"
+		}
+	]
+}

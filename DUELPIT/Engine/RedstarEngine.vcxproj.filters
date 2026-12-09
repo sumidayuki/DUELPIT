@@ -1,0 +1,1146 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project ToolsVersion="4.0" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup>
+    <Filter Include="include">
+      <UniqueIdentifier>{6a82cd7e-426e-4907-8044-f77c370f56c0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS">
+      <UniqueIdentifier>{fb0692b7-461d-417d-840f-729069363f84}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\Archetype">
+      <UniqueIdentifier>{f783cf47-e69c-4d81-b48f-0d0b74285d00}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\Component">
+      <UniqueIdentifier>{4d7ac8ba-eec9-499a-ab1a-4061b8873bd8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\Component\AIAgent">
+      <UniqueIdentifier>{532c0d46-3d13-4cb1-9605-fe375b4e959e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\Component\Animator">
+      <UniqueIdentifier>{952e04c9-3795-4ac3-b746-24fe3dedd71b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\Component\Attackable">
+      <UniqueIdentifier>{06a6e123-9b6d-42f4-814d-b5110277f8ee}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\Component\Audio">
+      <UniqueIdentifier>{ea14c8a9-490b-4ce6-92b0-92cde54ca66d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\Component\BehaviourTree">
+      <UniqueIdentifier>{11532b05-bd5b-49cd-8b78-2dd8ec719d8c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\Component\BoneSocket">
+      <UniqueIdentifier>{59c51ba4-4b20-42fd-94e8-fd4f25fc83bb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\Component\Camera">
+      <UniqueIdentifier>{6f0ba956-d9a3-4899-b321-8bc51b385676}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\Component\Collider">
+      <UniqueIdentifier>{947f1ee5-533c-429c-b886-382b2b2714ba}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\Component\Damageable">
+      <UniqueIdentifier>{66ebb670-13d8-4284-96d0-06c6503e41eb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\Component\Damageable\Enum">
+      <UniqueIdentifier>{56baa12f-c6a6-4c4a-b3a0-c6880b8479a4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\Component\DebugRenderer">
+      <UniqueIdentifier>{f9996965-80da-40b8-826d-37f5681d79d4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\Component\Effect">
+      <UniqueIdentifier>{142df0d7-fc47-452d-a3a3-8f37d054b1d7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\Component\HP">
+      <UniqueIdentifier>{3b515bb9-3121-4873-b82b-1ffc49a1f253}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\Component\Input">
+      <UniqueIdentifier>{2b7c73fd-051c-4e42-b232-fa013020b42f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\Component\Layer">
+      <UniqueIdentifier>{ab7c3102-e746-4fc4-920b-b9bbcea5b471}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\Component\Light">
+      <UniqueIdentifier>{6fe56f80-76b7-4d69-8403-d07ed73507c3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\Component\LocomotionData">
+      <UniqueIdentifier>{a1302d9b-39e0-425f-81de-3e466cbc9e8b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\Component\MeshFilter">
+      <UniqueIdentifier>{a7907de3-d801-4742-a1ec-9735ee722a99}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\Component\MeshRenderer">
+      <UniqueIdentifier>{a53c05cb-a895-420f-ab34-8be30c2da20e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\Component\MeshRenderer\WF">
+      <UniqueIdentifier>{1d8792d6-7596-4c9f-a04c-8afd564d3d06}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\Component\Projectile">
+      <UniqueIdentifier>{a00e2d03-5d0a-484f-8b6e-9f4e1efc2c76}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\Component\SkinnedMeshRenderer">
+      <UniqueIdentifier>{32804886-b301-473d-a203-401e6137f06d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\Component\SpriteRenderer">
+      <UniqueIdentifier>{c60a0dca-5c25-475b-9908-65405d39acc8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\Component\Tag">
+      <UniqueIdentifier>{bc62fb40-35a7-4292-8e5a-32155a80ff3a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\Component\Target">
+      <UniqueIdentifier>{1b712a7f-1512-475d-a6a8-e4ae1075f886}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\Component\Transform">
+      <UniqueIdentifier>{e70d99a0-a0a5-4a0a-94db-6c3cb81ea7f2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\Component\UI">
+      <UniqueIdentifier>{9a286e88-bc54-4314-8ee8-27b76a5ca433}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\Component\UI\LayoutGroup">
+      <UniqueIdentifier>{63114a1b-4697-4a66-8fc9-79baaf50e48a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\Component\UI\UIObjects">
+      <UniqueIdentifier>{53b164eb-0736-4732-9863-88c970c47c2c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\Component\Velocity">
+      <UniqueIdentifier>{09c3b269-964d-4663-aa09-489e02973d06}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\Entity">
+      <UniqueIdentifier>{a0ef4431-2164-4d3c-8a62-181c5588d1f9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\System">
+      <UniqueIdentifier>{e727f26b-627b-4c9b-9887-99ff9751fab5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\System\AIAgentSystem">
+      <UniqueIdentifier>{61c35ab2-abb2-41d3-b436-1485c7168bc1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\System\AnimationSystem">
+      <UniqueIdentifier>{da2448bf-0625-48e0-805a-a44c4c41048f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\System\AttackableSystem">
+      <UniqueIdentifier>{a459f19b-b4b5-4095-8c24-4564374a2d0d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\System\AudioSystem">
+      <UniqueIdentifier>{b20b7fc1-1243-4183-93e5-4af3bf7c96b7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\System\BehaviourTreeSystem">
+      <UniqueIdentifier>{aec14c6a-bd5b-4d97-8d67-cb6a9c7217da}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\System\BoneSocketSystem">
+      <UniqueIdentifier>{1558e8cd-e6cf-419a-bd55-51ff8020c2be}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\System\CameraSystem">
+      <UniqueIdentifier>{4aeb31b4-7366-4fb2-aea1-ef119e9d99bf}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\System\CollisionSystem">
+      <UniqueIdentifier>{c307c8e0-9ca3-4288-a72b-1ea59d6ff31a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\System\EffectSystem">
+      <UniqueIdentifier>{6d3c8368-f2c9-44dd-b09a-a713a8a91096}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\System\HPSystem">
+      <UniqueIdentifier>{b62c1ca7-6c30-4229-bfec-e78e39557c5a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\System\InputSystem">
+      <UniqueIdentifier>{795e1392-8e9a-46cb-b15f-5ebe34a5234e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\System\LightSystem">
+      <UniqueIdentifier>{c7bed8af-831d-46fa-a7a1-fe936ab9b38a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\System\MeshRendererSystem">
+      <UniqueIdentifier>{f99be72c-d667-45d1-9d3a-35d8df4ee561}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\System\PhysicsSimulationSystem">
+      <UniqueIdentifier>{95fdc1f8-f952-494a-a106-cab59df7ae8f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\System\PhysicsSystem">
+      <UniqueIdentifier>{2595f7db-ad89-452f-82fb-16d663f1c967}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\System\ProjectileSystem">
+      <UniqueIdentifier>{cc0b0db7-c8ed-4f86-b813-05ec54a3ce9d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\System\SkinnedMeshRendererSystem">
+      <UniqueIdentifier>{ed2dfc35-04f7-4d32-9f38-c9b348b93b90}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\System\SpriteRendererSystem">
+      <UniqueIdentifier>{9248efae-687d-4b93-8bdc-89864c58cb98}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\System\TransformSystem">
+      <UniqueIdentifier>{fb20424b-d17f-474d-a2d5-23fe8cb17ba3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\System\UISystems">
+      <UniqueIdentifier>{fbbc3158-32e3-4305-902b-374035df4e2a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\System\UISystems\UIButtonSystem">
+      <UniqueIdentifier>{71ebe3e3-0d89-4fcb-8c6b-0503d965a1b0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\System\UISystems\UICanvasSystem">
+      <UniqueIdentifier>{b6647cbc-9684-4534-b12d-670360bf741b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\System\UISystems\UIEventSystem">
+      <UniqueIdentifier>{614be3a7-9aeb-4fab-b946-6476898e7547}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\System\UISystems\UILayoutSystem">
+      <UniqueIdentifier>{fef96e74-802b-48ad-b50e-947066a74831}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\System\UISystems\UISliderSystem">
+      <UniqueIdentifier>{34a26786-589a-4dca-8885-d37797b44165}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\ECS\World">
+      <UniqueIdentifier>{65ae9067-9c9f-413c-9884-c3be63028fa9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\Graphics">
+      <UniqueIdentifier>{dc541301-1043-4fcb-be72-fdcf6ad59d84}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\Graphics\Buffer">
+      <UniqueIdentifier>{e8814503-efc5-4719-a606-602d9a71f0bd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\Graphics\CommandBuffer">
+      <UniqueIdentifier>{3f2baaef-8967-47aa-8643-5633b219b012}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\Graphics\DescriptorHeap">
+      <UniqueIdentifier>{599a849c-7051-45c8-ad19-55c8fd2170ad}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\Graphics\FrameResource">
+      <UniqueIdentifier>{bbd6f18c-beb0-4ca3-b7e6-f42ca3234876}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\Graphics\Shader">
+      <UniqueIdentifier>{81fc488a-f609-4f03-b109-c92692eb2fd2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\Graphics\Shader\LineShader">
+      <UniqueIdentifier>{ffd54866-db8d-4102-a8bd-0f820b570710}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\Input">
+      <UniqueIdentifier>{64d8b6e2-481c-4fbe-b04b-9c2c147793d3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\Input\Control">
+      <UniqueIdentifier>{98f17d6b-a54b-47bb-86d0-bc0b043888cb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\Input\Gamepad">
+      <UniqueIdentifier>{85caeeeb-5678-4bde-b4ac-77902e23e227}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\Input\InputDeviceType">
+      <UniqueIdentifier>{9f2c6654-bac9-4ee4-8663-550c73d7f9e5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\Input\Keyboard">
+      <UniqueIdentifier>{ae4da079-91fb-4c10-90bd-cfbe8e915885}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\Input\Mouse">
+      <UniqueIdentifier>{5128e638-fd05-4081-8632-21312a512ee3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\Math">
+      <UniqueIdentifier>{485b153e-a89a-4e75-b8b3-cbdcdc8c0923}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\Math\Bounds%28AABB%29">
+      <UniqueIdentifier>{7d93a01f-52aa-445a-a4e3-9899ca8d22a9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\Math\Color%28RGBA%29">
+      <UniqueIdentifier>{f9d83d48-b7d0-4487-a4c0-ff7e97b731db}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\Math\Matrix">
+      <UniqueIdentifier>{dcd4af34-d0d0-4af4-93b9-f284b2ba43fd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\Math\Plane">
+      <UniqueIdentifier>{63b10f48-7ff4-4a7a-ad2a-6b583d284dd9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\Math\Quaternion">
+      <UniqueIdentifier>{4795a02c-904b-474d-b052-e9730749ab47}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\Math\Ray">
+      <UniqueIdentifier>{46cf1301-792d-4310-b2ff-bf84e9273696}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\Math\Rect">
+      <UniqueIdentifier>{464c589d-1940-4609-adee-9df29800fb9b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\Math\Vector">
+      <UniqueIdentifier>{8d29303f-f7bc-461c-a7eb-aa396bf5ac28}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\Math\Vector\Vector2">
+      <UniqueIdentifier>{bcb35a7a-39c7-4e8f-8d6d-afea6208c8e4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\Math\Vector\Vector3">
+      <UniqueIdentifier>{25ef298b-09d5-423b-b469-f926c585df37}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\Math\Vector\Vector4">
+      <UniqueIdentifier>{a6ba10ab-c538-4417-8ef2-ce57a11d1b4a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\Rendering">
+      <UniqueIdentifier>{9e8d9e3d-b5b6-4027-8b91-8eb2268ab499}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\Rendering\ProceduralSky">
+      <UniqueIdentifier>{90d989d0-e6db-4f8f-b3a7-984806d282ac}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\Resource">
+      <UniqueIdentifier>{957ce02e-8c0f-460b-b3d0-97219ee7f5d7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\Resource\Asset">
+      <UniqueIdentifier>{9c521dc8-dfa1-4807-b27e-52f9c73c65da}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\Resource\Asset\Animation">
+      <UniqueIdentifier>{8af3b65c-9a2b-4b2d-961c-8e8761afa909}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\Resource\Asset\Audio">
+      <UniqueIdentifier>{5234c9cf-6dd1-4a04-8f26-e548af971d18}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\Resource\Asset\Effect">
+      <UniqueIdentifier>{e0dfc00f-c9a8-453d-96b3-d9e9c0ed8bd9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\Resource\Asset\Font">
+      <UniqueIdentifier>{c985b12d-0044-41ee-becb-78dfa9cd6f9f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\Resource\Asset\Material">
+      <UniqueIdentifier>{bbdfcde1-1c5f-4854-bd1e-728320ecfe5f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\Resource\Asset\Mesh">
+      <UniqueIdentifier>{cffd35f0-b833-47fc-a855-fe29a499f2e7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\Resource\Asset\Shader">
+      <UniqueIdentifier>{3d961091-8671-4a85-9e58-989ea80f15b8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\Resource\Asset\Shader\HLSL">
+      <UniqueIdentifier>{1679502f-187a-40bf-8e63-1c713c947a5f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\Resource\Asset\Skeleton">
+      <UniqueIdentifier>{df6576d3-4880-4ad8-bc78-ce52679f61a5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\Resource\Asset\Sprite">
+      <UniqueIdentifier>{c2069e03-46d0-4f03-b61a-a7213ae95ce8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\Resource\Asset\Texture">
+      <UniqueIdentifier>{13cf42ad-5c31-489f-90b5-734b84d312bf}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\Resource\Asset\UI">
+      <UniqueIdentifier>{d6c83bf3-ab03-44e9-9e20-ee4a5c050acd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\Resource\AssetImporter">
+      <UniqueIdentifier>{03ff4f2d-f299-48e0-bb4d-2f94d2ed73c7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\Resource\AssetImporter\Audio">
+      <UniqueIdentifier>{ff68e61e-a504-4e9d-b44c-23e770ba09cd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\Resource\AssetImporter\Effect">
+      <UniqueIdentifier>{2a1f1b24-38fd-4aa0-859c-4c6f4b081194}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\Resource\AssetImporter\Font">
+      <UniqueIdentifier>{2010a542-0df9-4c0e-b037-5e80c9d8dd9b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\Resource\AssetImporter\Image">
+      <UniqueIdentifier>{bed1800f-8ddd-4449-a175-15fefdce033f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\Resource\AssetImporter\JSON">
+      <UniqueIdentifier>{ed8f821f-28d4-450a-b8dd-f2a4bb34cde2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\Resource\AssetImporter\Model">
+      <UniqueIdentifier>{28f590d1-aa83-4dff-82f5-3a065b7abe5e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\Resource\AssetImporter\Shader">
+      <UniqueIdentifier>{adf69b28-4ee7-4d8e-901a-2f467f2c8512}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\Resource\AssetImporter\Texture">
+      <UniqueIdentifier>{51a209c1-9c43-4bc9-958a-5461a7ff8ade}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\Resource\AssetImporter\UILayout">
+      <UniqueIdentifier>{eab6f63d-fbee-42c2-954d-06319038c7a5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\Scene">
+      <UniqueIdentifier>{1a2fe022-4f39-4759-8e05-1f4bcc2da8c5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\System">
+      <UniqueIdentifier>{fc718ee6-3a66-4d1e-8fa6-09dc12981999}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\System\BehaviourTree">
+      <UniqueIdentifier>{7e5373f0-7ef9-494d-96e7-049c1019de43}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\System\BehaviourTree\BehaviourTreeNode">
+      <UniqueIdentifier>{a6858001-3a67-48a1-9845-6dcf9aaba869}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\System\BehaviourTree\BTActions">
+      <UniqueIdentifier>{18532107-cbda-4ad5-85b2-98dc0e7dc84c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\System\BehaviourTree\BTComposites">
+      <UniqueIdentifier>{6061d85e-3586-4066-a4ef-eb1a4ff6fee6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\System\BehaviourTree\BTDecorators">
+      <UniqueIdentifier>{653f89e8-88f9-4f5c-bb4a-9bd5b976b016}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\System\Collision">
+      <UniqueIdentifier>{a50e55c7-0ed2-4d59-8b85-56b86765300e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\System\Debug">
+      <UniqueIdentifier>{29281398-eceb-40a9-b2f2-bd417ddfc838}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\System\FNV-1a">
+      <UniqueIdentifier>{ebb737b6-a17e-464b-9bd7-751538ccbeea}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\System\Layers">
+      <UniqueIdentifier>{31c46711-54f8-476b-8840-6bf56ded5c5e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\System\List">
+      <UniqueIdentifier>{e52655e8-c450-436e-9d39-38beb40fbd1e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\System\Path">
+      <UniqueIdentifier>{df9a2a99-825f-4661-a258-7516d2b86772}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\System\Physics">
+      <UniqueIdentifier>{ef264cbd-8b75-42bc-a753-e53db7c1c6bb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\System\Reference">
+      <UniqueIdentifier>{df1f80dd-9fdf-4e80-9dc0-ab6d3982e506}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\System\Screen">
+      <UniqueIdentifier>{d55f6ecb-676d-4868-acb5-2097e51077f4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\System\Singleton">
+      <UniqueIdentifier>{8a4bdd9c-d3b0-410d-9957-05792f544aa6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\System\SpatialHashGrid">
+      <UniqueIdentifier>{4a715787-5a50-467c-bda4-3905598eb646}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\System\SpatialHashGrid\2D">
+      <UniqueIdentifier>{0aad149d-05f7-43ac-9df1-94182917f814}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\System\SpatialHashGrid\3D">
+      <UniqueIdentifier>{75b03395-bd5c-4ef7-8447-365ea118723b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\System\String">
+      <UniqueIdentifier>{3d10d5cf-f24f-41fb-95bb-b4da4413778b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\System\Time">
+      <UniqueIdentifier>{e5ad5370-439f-4f92-a5db-01fd8292bad8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\System\Utils">
+      <UniqueIdentifier>{f215af50-f565-4ac7-930b-35306d6188d2}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\System\Utils\Locomotion">
+      <UniqueIdentifier>{a14ee09a-ccf8-48e6-bebe-1c3b548f63b6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="include\System\Window">
+      <UniqueIdentifier>{0739a97b-5a02-4247-95b8-af32e11c6db6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src">
+      <UniqueIdentifier>{4f0a598f-0d0a-4482-b604-bd30ed942d08}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS">
+      <UniqueIdentifier>{aa52c46d-7d36-46f2-86f8-ab72bb453867}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\Archetype">
+      <UniqueIdentifier>{7f549a63-874c-4640-a75b-a01febca9840}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\Component">
+      <UniqueIdentifier>{77651350-dadb-44bc-a881-4fadf999f75e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\Component\AIAgent">
+      <UniqueIdentifier>{5014c3b5-1924-477c-844c-d07818257a74}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\Component\Animator">
+      <UniqueIdentifier>{faca4ba1-e473-434f-a69a-db26cc65ef99}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\Component\Attackable">
+      <UniqueIdentifier>{2df3e555-42ce-4b10-bf63-f6b32c7c020b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\Component\Audio">
+      <UniqueIdentifier>{224e54ea-0e83-4408-bb61-140d943b7cda}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\Component\BehaviourTree">
+      <UniqueIdentifier>{7f7bee91-90e3-49a8-8344-d455c81efa05}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\Component\BoneSocket">
+      <UniqueIdentifier>{dd40f158-b39b-4e5f-a44f-453b4b0072bd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\Component\Camera">
+      <UniqueIdentifier>{395e205b-bbb8-4fc6-bb1f-d45e1914282c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\Component\Collider">
+      <UniqueIdentifier>{bfbd070b-9553-451f-a7c1-81d36bbb8796}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\Component\Damageable">
+      <UniqueIdentifier>{ccf1b202-9378-45a1-adcc-ab53076a0989}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\Component\Damageable\Enum">
+      <UniqueIdentifier>{30c32325-cc49-4f68-8c13-a8b9863890da}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\Component\DebugRenderer">
+      <UniqueIdentifier>{3b35bb45-d9e2-4db5-8d23-8aebc7cabe02}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\Component\Effect">
+      <UniqueIdentifier>{e6e01c86-a29f-49e1-a1d0-04fcb75e0806}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\Component\HP">
+      <UniqueIdentifier>{4b819761-2031-40b4-8c5c-30864283dcfb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\Component\Input">
+      <UniqueIdentifier>{0bfed1d7-0db7-46f5-b832-237d39833a7f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\Component\Layer">
+      <UniqueIdentifier>{50024eb8-6253-4821-b214-c5f5fca71a0b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\Component\Light">
+      <UniqueIdentifier>{19817ea9-6033-41c3-9fc1-68e15cdcede6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\Component\LocomotionData">
+      <UniqueIdentifier>{41f1ef0b-a44c-4113-805b-05d1b75c5bb3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\Component\MeshFilter">
+      <UniqueIdentifier>{9a356ff2-7328-43db-9a70-aa68ce1c7c88}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\Component\MeshRenderer">
+      <UniqueIdentifier>{5603fb4e-44a6-4f1e-b2a5-5273b5c6ad73}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\Component\MeshRenderer\WF">
+      <UniqueIdentifier>{88ec4227-c4b0-4f03-a36a-b51ea672ddaa}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\Component\Projectile">
+      <UniqueIdentifier>{f437c906-7800-4cba-bd78-b4686d3a24bd}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\Component\SkinnedMeshRenderer">
+      <UniqueIdentifier>{52118f28-6d51-49fc-9fd4-181a3b6a7926}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\Component\SpriteRenderer">
+      <UniqueIdentifier>{ae6a53e5-cbc4-4f66-b299-204efe515b80}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\Component\Tag">
+      <UniqueIdentifier>{b0e118a4-e8c1-4bbb-8db6-1f2094829cad}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\Component\Target">
+      <UniqueIdentifier>{f9dc68af-ce95-40b1-afe9-a5ad94a8220f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\Component\Transform">
+      <UniqueIdentifier>{0c3164d5-dab3-4b41-ad32-6327816c2527}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\Component\UI">
+      <UniqueIdentifier>{135f8f63-8883-4155-b40a-80ebc281b1ab}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\Component\UI\LayoutGroup">
+      <UniqueIdentifier>{9237f0de-43b7-4d00-8ad9-939f3dae3e63}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\Component\UI\UIObjects">
+      <UniqueIdentifier>{21438dc3-480f-466e-a271-e7d66d3e482c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\Component\Velocity">
+      <UniqueIdentifier>{d66b1767-0362-4174-9ce5-12b98a07c3b0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\Entity">
+      <UniqueIdentifier>{71f06880-517c-4575-83f4-459c10459a48}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\System">
+      <UniqueIdentifier>{5520af90-ed47-4910-9b4a-8b27c1f0fa29}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\System\AIAgentSystem">
+      <UniqueIdentifier>{37e537c5-738f-4619-814b-b88fda3cbd72}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\System\AnimationSystem">
+      <UniqueIdentifier>{d2039d46-5ad7-4448-90ed-9d01d9e18453}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\System\AttackableSystem">
+      <UniqueIdentifier>{56598985-a367-4ab6-b517-6c59c4d1e8c4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\System\AudioSystem">
+      <UniqueIdentifier>{7341f59d-6ed0-4ba0-9a70-6f1e871f424a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\System\BehaviourTreeSystem">
+      <UniqueIdentifier>{39f264ba-b60e-4f71-9bff-d6cd65af3a06}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\System\BoneSocketSystem">
+      <UniqueIdentifier>{d5f76124-342e-4de2-bd00-6d8d55394014}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\System\CameraSystem">
+      <UniqueIdentifier>{d82b75bd-154c-415f-9e4b-3a085634de5e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\System\CollisionSystem">
+      <UniqueIdentifier>{e419853c-e78c-486a-9b92-eb3a1eb2d3e3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\System\EffectSystem">
+      <UniqueIdentifier>{b7db9e45-c71f-4312-8055-9e7f38db0d7b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\System\HPSystem">
+      <UniqueIdentifier>{f53d23dc-f14b-49d0-bafa-52bd42bea1ef}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\System\InputSystem">
+      <UniqueIdentifier>{16e6131f-6568-458c-b249-c1a90b6fedc9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\System\LightSystem">
+      <UniqueIdentifier>{617f6fa5-6eb6-42e2-a95e-063878ece100}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\System\MeshRendererSystem">
+      <UniqueIdentifier>{c50b6771-e319-4b65-88c2-33d7eecbbabb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\System\PhysicsSimulationSystem">
+      <UniqueIdentifier>{5d7bea4c-2617-4f5f-aec1-06a12a0f419d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\System\PhysicsSystem">
+      <UniqueIdentifier>{2f3b627b-01e1-4a49-8879-fc963d68ac54}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\System\ProjectileSystem">
+      <UniqueIdentifier>{b9ec7c74-68ae-426c-91f7-4dc9c5dc49a4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\System\SkinnedMeshRendererSystem">
+      <UniqueIdentifier>{6c9e543e-b11d-4b04-945d-a7207a3395a3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\System\SpriteRendererSystem">
+      <UniqueIdentifier>{7985c6a5-a35f-4edf-99f2-4f267ed63c07}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\System\TransformSystem">
+      <UniqueIdentifier>{d42991ba-4006-42d9-8664-1127dd03592a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\System\UISystems">
+      <UniqueIdentifier>{9a5341cd-4bd1-4513-ab17-bebc7ab82519}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\System\UISystems\UIButtonSystem">
+      <UniqueIdentifier>{f4df655f-b6da-48cc-aa1b-91a7117ddb9f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\System\UISystems\UICanvasSystem">
+      <UniqueIdentifier>{787bd49b-e6ae-4bab-a642-2c2a7cce8455}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\System\UISystems\UIEventSystem">
+      <UniqueIdentifier>{ac554367-15dd-46c6-986c-44cbcb9c29e9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\System\UISystems\UILayoutSystem">
+      <UniqueIdentifier>{e48d9448-4635-468f-b2c3-453d62022c4f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\System\UISystems\UISliderSystem">
+      <UniqueIdentifier>{07cfe238-4e59-413e-9384-cd27fb71fdb3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\ECS\World">
+      <UniqueIdentifier>{71d2e369-c9f8-4bbf-b181-ff92139ea6b0}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Graphics">
+      <UniqueIdentifier>{57e71dec-f52c-468a-81a5-37de97035190}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Graphics\Buffer">
+      <UniqueIdentifier>{08a7d370-0e0b-467c-814c-66f2c4a5147b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Graphics\CommandBuffer">
+      <UniqueIdentifier>{3d5612fa-f2c5-442a-99d1-3c68cf05272c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Graphics\DescriptorHeap">
+      <UniqueIdentifier>{d0d26f65-1a5d-4efc-a2de-66678ce85ebe}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Graphics\FrameResource">
+      <UniqueIdentifier>{2922ee3a-5a16-4453-bf45-34944155a20f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Graphics\Shader">
+      <UniqueIdentifier>{d2aeaa07-2b29-4e84-b0a5-b83c48dcb5a3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Graphics\Shader\LineShader">
+      <UniqueIdentifier>{c32ea775-730e-4145-a0ea-cbf26453f482}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Input">
+      <UniqueIdentifier>{c02aea4a-acde-495d-908c-0900917c5f12}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Input\Control">
+      <UniqueIdentifier>{68fa28dc-8f2e-4db7-bba4-f08f5dfee72c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Input\Gamepad">
+      <UniqueIdentifier>{b6d07543-fa67-4002-a83f-ccae88de0412}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Input\InputDeviceType">
+      <UniqueIdentifier>{5ad2a926-8748-411e-acac-b9d29ab4b07f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Input\Keyboard">
+      <UniqueIdentifier>{31d6ff91-66ad-4f5d-b7e5-84131501c525}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Input\Mouse">
+      <UniqueIdentifier>{6a3ea586-2c35-4a83-a69c-bd0650d68556}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Math">
+      <UniqueIdentifier>{d32ced7a-f7b0-4e6a-b241-14a64ad119f8}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Math\Bounds%28AABB%29">
+      <UniqueIdentifier>{439e1645-ea27-4e0a-b057-97f6aa8941e9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Math\Color%28RGBA%29">
+      <UniqueIdentifier>{ae605889-8764-44ed-8bac-5088135207fe}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Math\Matrix">
+      <UniqueIdentifier>{c8662546-c649-4eec-8b85-607f99752217}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Math\Plane">
+      <UniqueIdentifier>{db48f40a-a176-44bf-ad06-dc116a94546e}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Math\Quaternion">
+      <UniqueIdentifier>{86ab584d-077c-468f-b6a2-29a7df5c4937}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Math\Ray">
+      <UniqueIdentifier>{7d982dce-5922-4943-8625-1790cde2a680}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Math\Rect">
+      <UniqueIdentifier>{99e2c8de-a1ce-4191-b92e-b7e69ddac1f1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Math\Vector">
+      <UniqueIdentifier>{0d5748a1-b1f1-4c24-b7d6-a0318fbb1105}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Math\Vector\Vector2">
+      <UniqueIdentifier>{9ad273fa-99fe-45d3-8ee0-0967f603b48b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Math\Vector\Vector3">
+      <UniqueIdentifier>{226091b1-5ac1-4cac-b9c0-6f14dcdb3429}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Math\Vector\Vector4">
+      <UniqueIdentifier>{5df87ff4-c0b5-47f2-abd6-090283dcd153}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Rendering">
+      <UniqueIdentifier>{c8bc7d2d-e17b-4f56-987c-f7f709959692}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Rendering\ProceduralSky">
+      <UniqueIdentifier>{6b5daab6-de6c-42d3-a407-229bca73a06c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Resource">
+      <UniqueIdentifier>{c63015c8-f068-4327-bbe9-69841422c39f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Resource\Asset">
+      <UniqueIdentifier>{a033c78c-9648-4611-bdef-f5ae1c04f1c3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Resource\Asset\Animation">
+      <UniqueIdentifier>{f1e7e575-80f7-4b6d-8588-13bb2f8f4527}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Resource\Asset\Audio">
+      <UniqueIdentifier>{57431019-cc3c-427b-9d5b-2e49700a110a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Resource\Asset\Effect">
+      <UniqueIdentifier>{3792640f-9e23-4564-b755-44ed123b9736}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Resource\Asset\Font">
+      <UniqueIdentifier>{55943f82-f89b-46cd-8a0a-55b21322917a}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Resource\Asset\Material">
+      <UniqueIdentifier>{0c3f1689-d6e2-4a96-bb52-d7a16143d72f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Resource\Asset\Mesh">
+      <UniqueIdentifier>{4aa6f33e-61ae-448d-9490-58fb337e7bea}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Resource\Asset\Shader">
+      <UniqueIdentifier>{b2d1bd6c-1827-4e25-b320-764fad3393b7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Resource\Asset\Shader\HLSL">
+      <UniqueIdentifier>{b19cd25e-6b18-4864-9e4d-0c395e60d542}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Resource\Asset\Skeleton">
+      <UniqueIdentifier>{1ae5037b-31e8-4400-aae9-adfbbf5aa827}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Resource\Asset\Sprite">
+      <UniqueIdentifier>{59d8dd53-f293-4221-a73e-6777d1f26bcb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Resource\Asset\Texture">
+      <UniqueIdentifier>{f87b9b46-dfcb-4ecf-8525-a1899f579ac6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Resource\Asset\UI">
+      <UniqueIdentifier>{aadd2f04-6d5a-423f-9b9c-52714f586052}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Resource\AssetImporter">
+      <UniqueIdentifier>{5c1a6ff3-60ea-485e-a4b6-6e19d1fc8149}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Resource\AssetImporter\Audio">
+      <UniqueIdentifier>{ef5fa2d4-b27b-462c-bc89-094c98801903}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Resource\AssetImporter\Effect">
+      <UniqueIdentifier>{a86abdfa-cc0a-41e5-9293-530890a9988c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Resource\AssetImporter\Font">
+      <UniqueIdentifier>{1ae87f49-61f7-45f2-bb0f-47c4e023e798}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Resource\AssetImporter\Image">
+      <UniqueIdentifier>{54c4ba92-cc14-4b39-95e2-b4d5850586b6}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Resource\AssetImporter\JSON">
+      <UniqueIdentifier>{8b829d6c-33c8-40e7-9da2-687b65d198b3}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Resource\AssetImporter\Model">
+      <UniqueIdentifier>{5256150d-04f3-4e5f-a1ec-0490df261979}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Resource\AssetImporter\Shader">
+      <UniqueIdentifier>{d309e5fa-2d58-46f5-b25f-4e106c6237a7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Resource\AssetImporter\Texture">
+      <UniqueIdentifier>{454f6fe6-6baa-4451-85d3-e657bad196d7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Resource\AssetImporter\UILayout">
+      <UniqueIdentifier>{2bd822e5-5f13-46b7-a07c-1660ed72977c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\Scene">
+      <UniqueIdentifier>{6fb865c2-bccc-498e-bd9b-92c40fe8a5bb}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\System">
+      <UniqueIdentifier>{f6e7cbb4-626d-48f8-87dc-c201732e9fff}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\System\BehaviourTree">
+      <UniqueIdentifier>{e857c985-24c3-4392-9fce-032b07c8439c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\System\BehaviourTree\BehaviourTreeNode">
+      <UniqueIdentifier>{70956afb-927d-4248-a2e6-e8d472b6947f}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\System\BehaviourTree\BTActions">
+      <UniqueIdentifier>{2490a508-f343-4042-8acb-30e09c5ae4e7}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\System\BehaviourTree\BTComposites">
+      <UniqueIdentifier>{1a643e87-f308-4113-8be1-3222b0ba7b55}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\System\BehaviourTree\BTDecorators">
+      <UniqueIdentifier>{3a7cdc5d-fa79-4564-9432-be7eb391eec4}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\System\Collision">
+      <UniqueIdentifier>{e84e5a76-9f97-4140-a907-db1f1e40d694}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\System\Debug">
+      <UniqueIdentifier>{2423f7a0-bc66-461a-a64e-0e3ce4d3931c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\System\FNV-1a">
+      <UniqueIdentifier>{a90003a8-770a-44fe-beac-b5a3aeddfd1d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\System\Layers">
+      <UniqueIdentifier>{9e7080b8-ade9-4ad2-aca8-558835956509}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\System\List">
+      <UniqueIdentifier>{683a4152-0b1d-49f2-a0cf-a210f75f1a10}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\System\Path">
+      <UniqueIdentifier>{e93519d8-9be8-41c7-a49f-77e81f26fa29}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\System\Physics">
+      <UniqueIdentifier>{5133a80e-69f6-415c-9614-e01fdad8f23c}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\System\Reference">
+      <UniqueIdentifier>{03e99bcb-0925-4732-9e39-d358097281b9}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\System\Screen">
+      <UniqueIdentifier>{a7f6b391-bd9c-45fa-b8b7-6da979448f76}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\System\Singleton">
+      <UniqueIdentifier>{f76fe848-1e2d-4128-9867-c793119bc298}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\System\SpatialHashGrid">
+      <UniqueIdentifier>{5844880f-3690-4b0b-82c7-04d3287b01d5}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\System\SpatialHashGrid\2D">
+      <UniqueIdentifier>{82034c46-e7b1-4f81-a7c0-75be811dbee1}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\System\SpatialHashGrid\3D">
+      <UniqueIdentifier>{74160545-f598-4335-9745-33b6f2cc5f12}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\System\String">
+      <UniqueIdentifier>{5c1dbd48-eced-44d5-af54-c9c4b3f89753}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\System\Time">
+      <UniqueIdentifier>{b7aa3fd7-70c1-469e-ada4-6305fe305b1b}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\System\Utils">
+      <UniqueIdentifier>{42bf85e4-db48-452e-8b95-7df2d6b16d73}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\System\Utils\Locomotion">
+      <UniqueIdentifier>{69686f07-b074-4704-8cee-4d4b90cb044d}</UniqueIdentifier>
+    </Filter>
+    <Filter Include="src\System\Window">
+      <UniqueIdentifier>{36afbd29-d416-4852-b77d-54128953cea8}</UniqueIdentifier>
+    </Filter>
+  </ItemGroup>
+  <ItemGroup>
+    <ClCompile Include="src\ECS\System\AIAgentSystem\AIAgentSystem.cpp" />
+    <ClCompile Include="src\Resource\Asset\Animation\Animation.cpp" />
+    <ClCompile Include="src\ECS\System\AnimationSystem\AnimationSystem.cpp" />
+    <ClCompile Include="src\Application.cpp" />
+    <ClCompile Include="src\ECS\Archetype\ArchetypeManager.cpp" />
+    <ClCompile Include="src\Resource\AssetImporter\AssetImporter.cpp" />
+    <ClCompile Include="src\Resource\Asset\AssetManager.cpp" />
+    <ClCompile Include="src\ECS\System\AttackableSystem\AttackableSystem.cpp" />
+    <ClCompile Include="src\ECS\System\AudioSystem\AudioAPI.cpp" />
+    <ClCompile Include="src\Resource\Asset\Audio\AudioClip.cpp" />
+    <ClCompile Include="src\Resource\AssetImporter\Audio\AudioImporter.cpp" />
+    <ClCompile Include="src\Resource\Asset\Audio\AudioManager.cpp" />
+    <ClCompile Include="src\ECS\System\AudioSystem\AudioSystem.cpp" />
+    <ClCompile Include="src\ECS\System\BehaviourTreeSystem\BehaviourTreeSystem.cpp" />
+    <ClCompile Include="src\Graphics\DescriptorHeap\BindlessHeap.cpp" />
+    <ClCompile Include="src\ECS\System\BoneSocketSystem\BoneSocketSystem.cpp" />
+    <ClCompile Include="src\Input\Control\ButtonControl.cpp" />
+    <ClCompile Include="src\Resource\Asset\UI\ButtonFunctionRegistry.cpp" />
+    <ClCompile Include="src\ECS\System\CameraSystem\CameraSystem.cpp" />
+    <ClCompile Include="src\ECS\Archetype\Chunk.cpp" />
+    <ClCompile Include="src\System\Collision\CollisionSolver.cpp" />
+    <ClCompile Include="src\ECS\System\CollisionSystem\CollisionSystem.cpp" />
+    <ClCompile Include="src\Graphics\CommandBuffer\CommandBuffer.cpp" />
+    <ClCompile Include="src\System\Debug\DebugLineRenderer.cpp" />
+    <ClCompile Include="src\System\Debug\DebugManager.cpp" />
+    <ClCompile Include="src\Graphics\DescriptorHeap\DescriptorHeap.cpp" />
+    <ClCompile Include="src\Resource\Asset\Effect\Effect.cpp" />
+    <ClCompile Include="src\ECS\System\EffectSystem\EffectAPI.cpp" />
+    <ClCompile Include="src\Resource\AssetImporter\Effect\EffectImporter.cpp" />
+    <ClCompile Include="src\Resource\Asset\Effect\EffectManager.cpp" />
+    <ClCompile Include="src\ECS\System\EffectSystem\EffectSystem.cpp" />
+    <ClCompile Include="src\ECS\Entity\EntityManager.cpp" />
+    <ClCompile Include="src\Graphics\FrameResource\FrameResource.cpp" />
+    <ClCompile Include="src\Input\Gamepad\Gamepad.cpp" />
+    <ClCompile Include="src\Math\GeometryUtility.cpp" />
+    <ClCompile Include="src\Graphics\Graphics.cpp" />
+    <ClCompile Include="src\Graphics\Buffer\GraphicsBuffer.cpp" />
+    <ClCompile Include="src\ECS\System\HPSystem\HPSystem.cpp" />
+    <ClCompile Include="src\Resource\AssetImporter\Image\ImageImporter.cpp" />
+    <ClCompile Include="src\Input\InputBind.cpp" />
+    <ClCompile Include="src\Input\Control\InputControls.cpp" />
+    <ClCompile Include="src\Input\InputManager.cpp" />
+    <ClCompile Include="src\ECS\System\InputSystem\InputSystem.cpp" />
+    <ClCompile Include="src\Resource\AssetImporter\JSON\JSONImporter.cpp" />
+    <ClCompile Include="src\Input\Keyboard\Keyboard.cpp" />
+    <ClCompile Include="src\ECS\System\LightSystem\LightSystem.cpp" />
+    <ClCompile Include="src\Resource\Asset\Material\Material.cpp" />
+    <ClCompile Include="src\Math\Matrix\Matrix4x4.cpp" />
+    <ClCompile Include="src\Resource\Asset\Mesh\Mesh.cpp" />
+    <ClCompile Include="src\ECS\System\MeshRendererSystem\MeshRendererSystem.cpp" />
+    <ClCompile Include="src\Resource\AssetImporter\Model\ModelImporter.cpp" />
+    <ClCompile Include="src\Input\Mouse\Mouse.cpp" />
+    <ClCompile Include="src\System\Path\Path.cpp" />
+    <ClCompile Include="src\System\Physics\Physics.cpp" />
+    <ClCompile Include="src\System\Physics\PhysicsIntegrator.cpp" />
+    <ClCompile Include="src\ECS\System\PhysicsSimulationSystem\PhysicsSimulationSystem.cpp" />
+    <ClCompile Include="src\ECS\System\PhysicsSystem\PhysicsSystem.cpp" />
+    <ClCompile Include="src\Math\Plane\Plane.cpp" />
+    <ClCompile Include="src\Rendering\ProceduralSky\ProceduralSkyRenderer.cpp" />
+    <ClCompile Include="src\ECS\System\ProjectileSystem\ProjectileSystem.cpp" />
+    <ClCompile Include="src\Math\Quaternion\Quaternion.cpp" />
+    <ClCompile Include="src\Math\Ray\Ray.cpp" />
+    <ClCompile Include="src\System\Reference\Reference.cpp" />
+    <ClCompile Include="src\Scene\Scene.cpp" />
+    <ClCompile Include="src\System\Screen\Screen.cpp" />
+    <ClCompile Include="src\Resource\Asset\Shader\Shader.cpp" />
+    <ClCompile Include="src\Graphics\Shader\ShaderBytecode.cpp" />
+    <ClCompile Include="src\Resource\AssetImporter\Shader\ShaderImporter.cpp" />
+    <ClCompile Include="src\Resource\Asset\Shader\ShaderRegistry.cpp" />
+    <ClCompile Include="src\Resource\Asset\Skeleton\Skeleton.cpp" />
+    <ClCompile Include="src\ECS\System\SkinnedMeshRendererSystem\SkinnedMeshRendererSystem.cpp" />
+    <ClCompile Include="src\System\SpatialHashGrid\SpatialHashBroadPhase.cpp" />
+    <ClCompile Include="src\System\SpatialHashGrid\3D\SpatialHashGrid.cpp" />
+    <ClCompile Include="src\System\SpatialHashGrid\2D\SpatialHashGrid2D.cpp" />
+    <ClCompile Include="src\Resource\Asset\Sprite\Sprite.cpp" />
+    <ClCompile Include="src\ECS\System\SpriteRendererSystem\SpriteAPI.cpp" />
+    <ClCompile Include="src\ECS\System\SpriteRendererSystem\SpriteRendererSystem.cpp" />
+    <ClCompile Include="src\System\String\StringUtility.cpp" />
+    <ClCompile Include="src\Resource\Asset\Texture\Texture.cpp" />
+    <ClCompile Include="src\Resource\Asset\Texture\Texture2D.cpp" />
+    <ClCompile Include="src\Resource\AssetImporter\Texture\TextureImporter.cpp" />
+    <ClCompile Include="src\ECS\System\TransformSystem\TransformAPI.cpp" />
+    <ClCompile Include="src\ECS\System\TransformSystem\TransformSystem.cpp" />
+    <ClCompile Include="src\ECS\System\UISystems\UIAPI.cpp" />
+    <ClCompile Include="src\ECS\System\UISystems\UIButtonSystem\UIButtonSystem.cpp" />
+    <ClCompile Include="src\ECS\System\UISystems\UICanvasSystem\UICanvasSystem.cpp" />
+    <ClCompile Include="src\ECS\System\UISystems\UIEventSystem\UIEventSystem.cpp" />
+    <ClCompile Include="src\Resource\Asset\UI\UILayout.cpp" />
+    <ClCompile Include="src\Resource\AssetImporter\UILayout\UILayoutImporter.cpp" />
+    <ClCompile Include="src\ECS\System\UISystems\UILayoutSystem\UILayoutSystem.cpp" />
+    <ClCompile Include="src\Resource\Asset\UI\UIManager.cpp" />
+    <ClCompile Include="src\ECS\System\UISystems\UISliderSystem\UISliderSystem.cpp" />
+    <ClCompile Include="src\Math\Vector\Vector2\Vector2.cpp" />
+    <ClCompile Include="src\Math\Vector\Vector3\Vector3.cpp" />
+    <ClCompile Include="src\Math\Vector\Vector3\Vector3Int.cpp" />
+    <ClCompile Include="src\Math\Vector\Vector4\Vector4.cpp" />
+    <ClCompile Include="src\System\Window\Windows-NativeWindow.cpp" />
+    <ClCompile Include="src\Precompiled.cpp" />
+    <ClCompile Include="src\Math\Rect\Rect.cpp" />
+    <ClCompile Include="src\Scene\SceneManager.cpp" />
+    <ClCompile Include="src\System\Time\Time.cpp" />
+    <ClCompile Include="src\Math\Vector\Vector2\Vector2Int.cpp" />
+    <ClCompile Include="src\ECS\World\World.cpp" />
+    <ClInclude Include="include\ECS\Component\AIAgent\AIAgent.h" />
+    <ClInclude Include="include\ECS\System\AIAgentSystem\AIAgentSystem.h" />
+    <ClInclude Include="include\Resource\Asset\Animation\Animation.h" />
+    <ClInclude Include="include\ECS\System\AnimationSystem\AnimationSystem.h" />
+    <ClInclude Include="include\ECS\Component\Animator\Animator.h" />
+    <ClInclude Include="include\Application.h" />
+    <ClInclude Include="include\ECS\Archetype\Archetype.h" />
+    <ClInclude Include="include\ECS\Archetype\ArchetypeManager.h" />
+    <ClInclude Include="include\Resource\AssetImporter\AssetImporter.h" />
+    <ClInclude Include="include\Resource\Asset\AssetManager.h" />
+    <ClInclude Include="include\ECS\Component\Attackable\Attackable.h" />
+    <ClInclude Include="include\ECS\System\AttackableSystem\AttackableSystem.h" />
+    <ClInclude Include="include\ECS\System\AudioSystem\AudioAPI.h" />
+    <ClInclude Include="include\Resource\Asset\Audio\AudioClip.h" />
+    <ClInclude Include="include\Resource\AssetImporter\Audio\AudioImporter.h" />
+    <ClInclude Include="include\ECS\Component\Audio\AudioListener.h" />
+    <ClInclude Include="include\Resource\Asset\Audio\AudioManager.h" />
+    <ClInclude Include="include\ECS\Component\Audio\AudioSource.h" />
+    <ClInclude Include="include\ECS\System\AudioSystem\AudioSystem.h" />
+    <ClInclude Include="include\ECS\Component\BehaviourTree\BehaviourTree.h" />
+    <ClInclude Include="include\ECS\System\BehaviourTreeSystem\BehaviourTreeSystem.h" />
+    <ClInclude Include="include\Graphics\DescriptorHeap\BindlessHeap.h" />
+    <ClInclude Include="include\ECS\Component\BoneSocket\BoneSocket.h" />
+    <ClInclude Include="include\ECS\System\BoneSocketSystem\BoneSocketSystem.h" />
+    <ClInclude Include="include\System\BehaviourTree\BehaviourTreeNode\BehaviourTreeNode.h" />
+    <ClInclude Include="include\System\BehaviourTree\BTActions\BTActions.h" />
+    <ClInclude Include="include\System\BehaviourTree\BTComposites\BTComposites.h" />
+    <ClInclude Include="include\System\BehaviourTree\BTDecorators\BTDecorators.h" />
+    <ClInclude Include="include\ECS\Component\UI\UIObjects\Button.h" />
+    <ClInclude Include="include\Input\Control\ButtonControl.h" />
+    <ClInclude Include="include\Resource\Asset\UI\ButtonFunctionRegistry.h" />
+    <ClInclude Include="include\ECS\Component\Camera\Camera.h" />
+    <ClInclude Include="include\ECS\System\CameraSystem\CameraSystem.h" />
+    <ClInclude Include="include\ECS\Archetype\Chunk.h" />
+    <ClInclude Include="include\ECS\Component\Collider\Collider.h" />
+    <ClInclude Include="include\ECS\Component\Collider\CollisionEvents.h" />
+    <ClInclude Include="include\ECS\System\CollisionSystem\CollisionMatrix.h" />
+    <ClInclude Include="include\System\Collision\CollisionPair.h" />
+    <ClInclude Include="include\ECS\System\CollisionSystem\CollisionQuery.h" />
+    <ClInclude Include="include\System\Collision\CollisionSolver.h" />
+    <ClInclude Include="include\ECS\System\CollisionSystem\CollisionSystem.h" />
+    <ClInclude Include="include\Resource\Asset\Effect\Effect.h" />
+    <ClInclude Include="include\ECS\System\EffectSystem\EffectAPI.h" />
+    <ClInclude Include="include\Resource\Asset\Effect\EffectManager.h" />
+    <ClInclude Include="include\ECS\Component\Effect\EffectSource.h" />
+    <ClInclude Include="include\Resource\AssetImporter\Effect\EffectImporter.h" />
+    <ClInclude Include="include\ECS\System\EffectSystem\EffectSystem.h" />
+    <ClInclude Include="include\Resource\Asset\Font\Font.h" />
+    <ClInclude Include="include\Resource\AssetImporter\Font\FontImporter.h" />
+    <ClInclude Include="include\Resource\AssetImporter\JSON\JSONImporter.h" />
+    <ClInclude Include="include\Input\InputCodeMap.h" />
+    <ClInclude Include="include\Graphics\CommandBuffer\CommandBuffer.h" />
+    <ClInclude Include="include\ECS\Component\Damageable\Damageable.h" />
+    <ClInclude Include="include\ECS\Component\Damageable\Enum\DamageType.h" />
+    <ClInclude Include="include\System\Debug\DebugLineRenderer.h" />
+    <ClInclude Include="include\System\Debug\DebugManager.h" />
+    <ClInclude Include="include\ECS\Component\DebugRenderer\DebugRenderer.h" />
+    <ClInclude Include="include\System\Debug\DebugStats.h" />
+    <ClInclude Include="include\System\Debug\DebugTextRenderer.h" />
+    <ClInclude Include="include\Graphics\DescriptorHeap\DescriptorHeap.h" />
+    <ClInclude Include="include\ECS\Entity\Entity.h" />
+    <ClInclude Include="include\ECS\Entity\EntityManager.h" />
+    <ClInclude Include="include\ECS\Component\UI\EventSystem.h" />
+    <ClInclude Include="include\Resource\AssetImporter\Texture\FilterMode.h" />
+    <ClInclude Include="include\System\FNV-1a\FNV-1a.h" />
+    <ClInclude Include="include\Graphics\FrameResource\FrameResource.h" />
+    <ClInclude Include="include\Input\Gamepad\Gamepad.h" />
+    <ClInclude Include="include\Math\GeometryUtility.h" />
+    <ClInclude Include="include\Graphics\Graphics.h" />
+    <ClInclude Include="include\Graphics\Buffer\GraphicsBuffer.h" />
+    <ClInclude Include="include\ECS\Component\UI\LayoutGroup\HorizontalLayoutGroup.h" />
+    <ClInclude Include="include\ECS\Component\HP\HP.h" />
+    <ClInclude Include="include\ECS\System\HPSystem\HPSystem.h" />
+    <ClInclude Include="include\ECS\Component\IComponentData.h" />
+    <ClInclude Include="include\Resource\AssetImporter\Image\ImageImporter.h" />
+    <ClInclude Include="include\ECS\Component\Input\Input.h" />
+    <ClInclude Include="include\Input\InputBind.h" />
+    <ClInclude Include="include\Input\Control\InputControls.h" />
+    <ClInclude Include="include\Input\InputDeviceType\InputDeviceType.h" />
+    <ClInclude Include="include\Input\InputManager.h" />
+    <ClInclude Include="include\ECS\System\InputSystem\InputSystem.h" />
+    <ClInclude Include="include\Input\Keyboard\Keyboard.h" />
+    <ClInclude Include="include\Input\Keyboard\KeyCode.h" />
+    <ClInclude Include="include\ECS\Component\Layer\Layer.h" />
+    <ClInclude Include="include\System\Layers\Layers.h" />
+    <ClInclude Include="include\ECS\Component\Light\Light.h" />
+    <ClInclude Include="include\ECS\System\LightSystem\LightSystem.h" />
+    <ClInclude Include="include\System\List\List.h" />
+    <ClInclude Include="include\ECS\Component\LocomotionData\LocomotionData.h" />
+    <ClInclude Include="include\System\Utils\Locomotion\LocomotionUtility.h" />
+    <ClInclude Include="include\Resource\Asset\Material\Material.h" />
+    <ClInclude Include="include\Math\Mathf.h" />
+    <ClInclude Include="include\Math\Matrix\Matrix4x4.h" />
+    <ClInclude Include="include\Resource\Asset\Mesh\Mesh.h" />
+    <ClInclude Include="include\ECS\Component\MeshFilter\MeshFilter.h" />
+    <ClInclude Include="include\ECS\Component\MeshRenderer\MeshRenderer.h" />
+    <ClInclude Include="include\ECS\System\MeshRendererSystem\MeshRendererSystem.h" />
+    <ClInclude Include="include\Resource\AssetImporter\Model\ModelImporter.h" />
+    <ClInclude Include="include\Resource\AssetImporter\Model\ModelImporterSettings.h" />
+    <ClInclude Include="include\Input\Mouse\Mouse.h" />
+    <ClInclude Include="include\System\Path\Path.h" />
+    <ClInclude Include="include\System\Physics\Physics.h" />
+    <ClInclude Include="include\System\Physics\PhysicsIntegrator.h" />
+    <ClInclude Include="include\ECS\System\PhysicsSimulationSystem\PhysicsSimulationSystem.h" />
+    <ClInclude Include="include\ECS\System\PhysicsSystem\PhysicsSystem.h" />
+    <ClInclude Include="include\Math\Plane\Plane.h" />
+    <ClInclude Include="include\Rendering\ProceduralSky\ProceduralSkyRenderer.h" />
+    <ClInclude Include="include\ECS\Component\Projectile\Projectile.h" />
+    <ClInclude Include="include\ECS\System\ProjectileSystem\ProjectileSystem.h" />
+    <ClInclude Include="include\Math\Quaternion\Quaternion.h" />
+    <ClInclude Include="include\Math\Ray\Ray.h" />
+    <ClInclude Include="include\ECS\Component\UI\LayoutGroup\RectOffset.h" />
+    <ClInclude Include="include\ECS\Component\UI\RectTransform.h" />
+    <ClInclude Include="include\System\Reference\Reference.h" />
+    <ClInclude Include="include\System\Screen\Resolution.h" />
+    <ClInclude Include="include\Resource\ResourceManager.h" />
+    <ClInclude Include="include\System\ScopedProfiler.h" />
+    <ClInclude Include="include\System\Screen\Screen.h" />
+    <ClInclude Include="include\Resource\Asset\Shader\Shader.h" />
+    <ClInclude Include="include\Graphics\Shader\ShaderBytecode.h" />
+    <ClInclude Include="include\Resource\AssetImporter\Shader\ShaderImporter.h" />
+    <ClInclude Include="include\Resource\Asset\Shader\ShaderRegistry.h" />
+    <ClInclude Include="include\Resource\Asset\Shader\ShaderUtils.h" />
+    <ClInclude Include="include\System\Singleton\Singleton.h" />
+    <ClInclude Include="include\Resource\Asset\Skeleton\Skeleton.h" />
+    <ClInclude Include="include\ECS\Component\SkinnedMeshRenderer\SkinnedMeshRenderer.h" />
+    <ClInclude Include="include\ECS\System\SkinnedMeshRendererSystem\SkinnedMeshRendererSystem.h" />
+    <ClInclude Include="include\ECS\Component\UI\UIObjects\Slider.h" />
+    <ClInclude Include="include\System\SpatialHashGrid\SpatialHashBroadPhase.h" />
+    <ClInclude Include="include\System\SpatialHashGrid\3D\SpatialHashGrid.h" />
+    <ClInclude Include="include\System\SpatialHashGrid\2D\SpatialHashGrid2D.h" />
+    <ClInclude Include="include\Resource\Asset\Sprite\Sprite.h" />
+    <ClInclude Include="include\ECS\System\SpriteRendererSystem\SpriteAPI.h" />
+    <ClInclude Include="include\ECS\Component\SpriteRenderer\SpriteRenderer.h" />
+    <ClInclude Include="include\ECS\System\SpriteRendererSystem\SpriteRendererSystem.h" />
+    <ClInclude Include="include\System\String\StringUtility.h" />
+    <ClInclude Include="include\ECS\Component\Tag\Tag.h" />
+    <ClInclude Include="include\ECS\Component\UI\LayoutGroup\TextAnchor.h" />
+    <ClInclude Include="include\Resource\Asset\Texture\Texture.h" />
+    <ClInclude Include="include\Resource\Asset\Texture\Texture2D.h" />
+    <ClInclude Include="include\Resource\Asset\Texture\TextureDimension.h" />
+    <ClInclude Include="include\Resource\AssetImporter\Texture\TextureImporter.h" />
+    <ClInclude Include="include\Resource\Asset\Texture\TextureWrapMode.h" />
+    <ClInclude Include="include\ECS\Component\UI\UIObjects\Toggle.h" />
+    <ClInclude Include="include\ECS\System\TransformSystem\TransformAPI.h" />
+    <ClInclude Include="include\ECS\System\TransformSystem\TransformSystem.h" />
+    <ClInclude Include="include\ECS\Archetype\TypeInfo.h" />
+    <ClInclude Include="include\ECS\System\UISystems\UIAPI.h" />
+    <ClInclude Include="include\ECS\Component\UI\Canvas.h" />
+    <ClInclude Include="include\ECS\System\UISystems\UIButtonSystem\UIButtonSystem.h" />
+    <ClInclude Include="include\ECS\System\UISystems\UICanvasSystem\UICanvasSystem.h" />
+    <ClInclude Include="include\ECS\Component\UI\UIObjects\Image.h" />
+    <ClInclude Include="include\ECS\System\UISystems\UIEventSystem\UIEventSystem.h" />
+    <ClInclude Include="include\ECS\Component\UI\UIGraphic.h" />
+    <ClInclude Include="include\Resource\Asset\UI\UILayout.h" />
+    <ClInclude Include="include\Resource\AssetImporter\UILayout\UILayoutImporter.h" />
+    <ClInclude Include="include\ECS\System\UISystems\UILayoutSystem\UILayoutSystem.h" />
+    <ClInclude Include="include\Resource\Asset\UI\UIManager.h" />
+    <ClInclude Include="include\ECS\Component\UI\UINavigation.h" />
+    <ClInclude Include="include\ECS\System\UISystems\UISliderSystem\UISliderSystem.h" />
+    <ClInclude Include="include\System\Utils\Utils.h" />
+    <ClInclude Include="include\Math\Vector\Vector3\Vector3Int.h" />
+    <ClInclude Include="include\Math\Vector\Vector4\Vector4.h" />
+    <ClInclude Include="include\ECS\Component\UI\LayoutGroup\VerticalLayoutGroup.h" />
+    <ClInclude Include="include\ECS\View.h" />
+    <ClInclude Include="include\ECS\Component\MeshRenderer\WF\WFMeshRenderer.h" />
+    <ClInclude Include="include\System\Window\Windows-NativeWindow.h" />
+    <ClInclude Include="src\Precompiled.h" />
+    <ClInclude Include="include\Math\Rect\Rect.h" />
+    <ClInclude Include="include\Scene\Scene.h" />
+    <ClInclude Include="include\Scene\SceneManager.h" />
+    <ClInclude Include="include\ECS\System\System.h" />
+    <ClInclude Include="include\ECS\System\SystemList.h" />
+    <ClInclude Include="include\ECS\Component\Target\Target.h" />
+    <ClInclude Include="include\System\Time\Time.h" />
+    <ClInclude Include="include\ECS\Component\Transform\Transform.h" />
+    <ClInclude Include="include\Math\Vector\Vector2\Vector2.h" />
+    <ClInclude Include="include\Math\Vector\Vector2\Vector2Int.h" />
+    <ClInclude Include="include\Math\Vector\Vector3\Vector3.h" />
+    <ClInclude Include="include\ECS\Component\Velocity\Velocity.h" />
+    <ClInclude Include="include\ECS\World\World.h" />
+    <None Include="include\ECS\System\SpriteRendererSystem\SpriteRenderer.hlsl" />
+    <None Include="include\Rendering\ProceduralSky\ProceduralSky.hlsl" />
+    <None Include="include\Resource\Asset\Shader\HLSL\PBR.hlsl" />
+    <None Include="include\Resource\Asset\Shader\HLSL\Standard.hlsl" />
+    <None Include="include\Resource\Asset\Shader\HLSL\ScreenSpaceOverlay.hlsl" />
+    <ClCompile Include="src\Math\Bounds(AABB)\Bounds.cpp" />
+    <ClCompile Include="src\Math\Color(RGBA)\Color.cpp" />
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="include\Math\Color\Color.h" />
+    <ClInclude Include="include\Math\Bounds\Bounds.h" />
+    <ClInclude Include="include\Math\Bounds(AABB)\Bounds.h" />
+    <ClInclude Include="include\Math\Color(RGBA)\Color.h" />
+    <ClInclude Include="include\IGame.h" />
+    <ClInclude Include="include\RedstarEngine.h">
+      <Filter>include</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <ClInclude Include="include\ECS\Component\Input\MoveInput.h">
+      <Filter>include\ECS\Component\Input</Filter>
+    </ClInclude>
+  </ItemGroup>
+  <ItemGroup>
+    <None Include="include\Resource\Asset\Shader\HLSL\Standard.hlsli" />
+    <None Include="include\Resource\Asset\Shader\HLSL\TypeMarshalling.hlsli" />
+    <None Include="include\ECS\System\CameraSystem\Camera.hlsli" />
+  </ItemGroup>
+</Project>

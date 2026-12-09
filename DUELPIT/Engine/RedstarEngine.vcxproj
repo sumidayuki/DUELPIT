@@ -1,0 +1,430 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Project DefaultTargets="Build" xmlns="http://schemas.microsoft.com/developer/msbuild/2003">
+  <ItemGroup Label="ProjectConfigurations">
+    <ProjectConfiguration Include="Debug|Win32">
+      <Configuration>Debug</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Debug|x64">
+      <Configuration>Debug</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|Win32">
+      <Configuration>Release</Configuration>
+      <Platform>Win32</Platform>
+    </ProjectConfiguration>
+    <ProjectConfiguration Include="Release|x64">
+      <Configuration>Release</Configuration>
+      <Platform>x64</Platform>
+    </ProjectConfiguration>
+  </ItemGroup>
+  <PropertyGroup Label="Globals">
+    <VCProjectVersion>17.0</VCProjectVersion>
+    <Keyword>Win32Proj</Keyword>
+    <ProjectGuid>{6C4C7E3D-8BA6-4FA6-85AA-29106B9032A1}</ProjectGuid>
+    <RootNamespace>RedstarEngine</RootNamespace>
+    <WindowsTargetPlatformVersion>10.0</WindowsTargetPlatformVersion>
+    <ProjectName>RedstarEngine</ProjectName>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.Default.props" />
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>true</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <PropertyGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'" Label="Configuration">
+    <ConfigurationType>StaticLibrary</ConfigurationType>
+    <UseDebugLibraries>false</UseDebugLibraries>
+    <PlatformToolset>v143</PlatformToolset>
+    <CharacterSet>MultiByte</CharacterSet>
+  </PropertyGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.props" />
+  <PropertyGroup>
+    <OutDir>$(ProjectDir)$(Platform)\$(Configuration)\</OutDir>
+    <IntDir>$(ProjectDir)$(Platform)\$(Configuration)\obj\</IntDir>
+    <TargetName>RedstarEngine</TargetName>
+  </PropertyGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <ProgramDataBaseFileName>$(IntDir)RedstarEngine.pdb</ProgramDataBaseFileName>
+      <AdditionalIncludeDirectories>$(ProjectDir)include;$(SolutionDir)External\Assimp\include;$(SolutionDir)External;$(SolutionDir)External\include\directx;$(SolutionDir)External\Effekseer\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>$(ProjectDir)src\Precompiled.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles>$(ProjectDir)src\Precompiled.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+      <AdditionalOptions>%(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Debug|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <RuntimeLibrary>MultiThreadedDebugDLL</RuntimeLibrary>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <ProgramDataBaseFileName>$(IntDir)RedstarEngine.pdb</ProgramDataBaseFileName>
+      <AdditionalIncludeDirectories>$(ProjectDir)include;$(SolutionDir)External\Assimp\include;$(SolutionDir)External;$(SolutionDir)External\include\directx;$(SolutionDir)External\Effekseer\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>$(ProjectDir)src\Precompiled.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles>$(ProjectDir)src\Precompiled.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+      <AdditionalOptions>%(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|Win32'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <ProgramDataBaseFileName>$(IntDir)RedstarEngine.pdb</ProgramDataBaseFileName>
+      <AdditionalIncludeDirectories>$(ProjectDir)include;$(SolutionDir)External\Assimp\include;$(SolutionDir)External;$(SolutionDir)External\include\directx;$(SolutionDir)External\Effekseer\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>$(ProjectDir)src\Precompiled.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles>$(ProjectDir)src\Precompiled.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+      <AdditionalOptions>%(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemDefinitionGroup Condition="'$(Configuration)|$(Platform)'=='Release|x64'">
+    <ClCompile>
+      <WarningLevel>Level3</WarningLevel>
+      <SDLCheck>true</SDLCheck>
+      <ConformanceMode>true</ConformanceMode>
+      <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
+      <LanguageStandard>stdcpp20</LanguageStandard>
+      <ProgramDataBaseFileName>$(IntDir)RedstarEngine.pdb</ProgramDataBaseFileName>
+      <AdditionalIncludeDirectories>$(ProjectDir)include;$(SolutionDir)External\Assimp\include;$(SolutionDir)External;$(SolutionDir)External\include\directx;$(SolutionDir)External\Effekseer\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <PrecompiledHeader>Use</PrecompiledHeader>
+      <PrecompiledHeaderFile>$(ProjectDir)src\Precompiled.h</PrecompiledHeaderFile>
+      <ForcedIncludeFiles>$(ProjectDir)src\Precompiled.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
+      <AdditionalOptions>%(AdditionalOptions)</AdditionalOptions>
+    </ClCompile>
+  </ItemDefinitionGroup>
+  <ItemGroup>
+    <ClCompile Include="src\ECS\System\AIAgentSystem\AIAgentSystem.cpp" />
+    <ClCompile Include="src\Resource\Asset\Animation\Animation.cpp" />
+    <ClCompile Include="src\ECS\System\AnimationSystem\AnimationSystem.cpp" />
+    <ClCompile Include="src\Application.cpp" />
+    <ClCompile Include="src\ECS\Archetype\ArchetypeManager.cpp" />
+    <ClCompile Include="src\Resource\AssetImporter\AssetImporter.cpp" />
+    <ClCompile Include="src\Resource\Asset\AssetManager.cpp" />
+    <ClCompile Include="src\ECS\System\AttackableSystem\AttackableSystem.cpp" />
+    <ClCompile Include="src\ECS\System\AudioSystem\AudioAPI.cpp" />
+    <ClCompile Include="src\Resource\Asset\Audio\AudioClip.cpp" />
+    <ClCompile Include="src\Resource\AssetImporter\Audio\AudioImporter.cpp" />
+    <ClCompile Include="src\Resource\Asset\Audio\AudioManager.cpp" />
+    <ClCompile Include="src\ECS\System\AudioSystem\AudioSystem.cpp" />
+    <ClCompile Include="src\ECS\System\BehaviourTreeSystem\BehaviourTreeSystem.cpp" />
+    <ClCompile Include="src\Graphics\DescriptorHeap\BindlessHeap.cpp" />
+    <ClCompile Include="src\ECS\System\BoneSocketSystem\BoneSocketSystem.cpp" />
+    <ClCompile Include="src\Math\Bounds(AABB)\Bounds.cpp" />
+    <ClCompile Include="src\Input\Control\ButtonControl.cpp" />
+    <ClCompile Include="src\Resource\Asset\UI\ButtonFunctionRegistry.cpp" />
+    <ClCompile Include="src\ECS\System\CameraSystem\CameraSystem.cpp" />
+    <ClCompile Include="src\ECS\Archetype\Chunk.cpp" />
+    <ClCompile Include="src\System\Collision\CollisionSolver.cpp" />
+    <ClCompile Include="src\ECS\System\CollisionSystem\CollisionSystem.cpp" />
+    <ClCompile Include="src\Math\Color(RGBA)\Color.cpp" />
+    <ClCompile Include="src\Graphics\CommandBuffer\CommandBuffer.cpp" />
+    <ClCompile Include="src\System\Debug\DebugLineRenderer.cpp" />
+    <ClCompile Include="src\System\Debug\DebugManager.cpp" />
+    <ClCompile Include="src\Graphics\DescriptorHeap\DescriptorHeap.cpp" />
+    <ClCompile Include="src\Resource\Asset\Effect\Effect.cpp" />
+    <ClCompile Include="src\ECS\System\EffectSystem\EffectAPI.cpp" />
+    <ClCompile Include="src\Resource\AssetImporter\Effect\EffectImporter.cpp" />
+    <ClCompile Include="src\Resource\Asset\Effect\EffectManager.cpp" />
+    <ClCompile Include="src\ECS\System\EffectSystem\EffectSystem.cpp" />
+    <ClCompile Include="src\ECS\Entity\EntityManager.cpp" />
+    <ClCompile Include="src\Graphics\FrameResource\FrameResource.cpp" />
+    <ClCompile Include="src\Input\Gamepad\Gamepad.cpp" />
+    <ClCompile Include="src\Math\GeometryUtility.cpp" />
+    <ClCompile Include="src\Graphics\Graphics.cpp" />
+    <ClCompile Include="src\Graphics\Buffer\GraphicsBuffer.cpp" />
+    <ClCompile Include="src\ECS\System\HPSystem\HPSystem.cpp" />
+    <ClCompile Include="src\Resource\AssetImporter\Image\ImageImporter.cpp" />
+    <ClCompile Include="src\Input\InputBind.cpp" />
+    <ClCompile Include="src\Input\Control\InputControls.cpp" />
+    <ClCompile Include="src\Input\InputManager.cpp" />
+    <ClCompile Include="src\ECS\System\InputSystem\InputSystem.cpp" />
+    <ClCompile Include="src\Resource\AssetImporter\JSON\JSONImporter.cpp" />
+    <ClCompile Include="src\Input\Keyboard\Keyboard.cpp" />
+    <ClCompile Include="src\ECS\System\LightSystem\LightSystem.cpp" />
+    <ClCompile Include="src\Resource\Asset\Material\Material.cpp" />
+    <ClCompile Include="src\Math\Matrix\Matrix4x4.cpp" />
+    <ClCompile Include="src\Resource\Asset\Mesh\Mesh.cpp" />
+    <ClCompile Include="src\ECS\System\MeshRendererSystem\MeshRendererSystem.cpp" />
+    <ClCompile Include="src\Resource\AssetImporter\Model\ModelImporter.cpp" />
+    <ClCompile Include="src\Input\Mouse\Mouse.cpp" />
+    <ClCompile Include="src\System\Path\Path.cpp" />
+    <ClCompile Include="src\System\Physics\Physics.cpp" />
+    <ClCompile Include="src\System\Physics\PhysicsIntegrator.cpp" />
+    <ClCompile Include="src\ECS\System\PhysicsSimulationSystem\PhysicsSimulationSystem.cpp" />
+    <ClCompile Include="src\ECS\System\PhysicsSystem\PhysicsSystem.cpp" />
+    <ClCompile Include="src\Math\Plane\Plane.cpp" />
+    <ClCompile Include="src\Rendering\ProceduralSky\ProceduralSkyRenderer.cpp" />
+    <ClCompile Include="src\ECS\System\ProjectileSystem\ProjectileSystem.cpp" />
+    <ClCompile Include="src\Math\Quaternion\Quaternion.cpp" />
+    <ClCompile Include="src\Math\Ray\Ray.cpp" />
+    <ClCompile Include="src\System\Reference\Reference.cpp" />
+    <ClCompile Include="src\Scene\Scene.cpp" />
+    <ClCompile Include="src\System\Screen\Screen.cpp" />
+    <ClCompile Include="src\Resource\Asset\Shader\Shader.cpp" />
+    <ClCompile Include="src\Graphics\Shader\ShaderBytecode.cpp" />
+    <ClCompile Include="src\Resource\AssetImporter\Shader\ShaderImporter.cpp" />
+    <ClCompile Include="src\Resource\Asset\Shader\ShaderRegistry.cpp" />
+    <ClCompile Include="src\Resource\Asset\Skeleton\Skeleton.cpp" />
+    <ClCompile Include="src\ECS\System\SkinnedMeshRendererSystem\SkinnedMeshRendererSystem.cpp" />
+    <ClCompile Include="src\System\SpatialHashGrid\SpatialHashBroadPhase.cpp" />
+    <ClCompile Include="src\System\SpatialHashGrid\3D\SpatialHashGrid.cpp" />
+    <ClCompile Include="src\System\SpatialHashGrid\2D\SpatialHashGrid2D.cpp" />
+    <ClCompile Include="src\Resource\Asset\Sprite\Sprite.cpp" />
+    <ClCompile Include="src\ECS\System\SpriteRendererSystem\SpriteAPI.cpp" />
+    <ClCompile Include="src\ECS\System\SpriteRendererSystem\SpriteRendererSystem.cpp" />
+    <ClCompile Include="src\System\String\StringUtility.cpp" />
+    <ClCompile Include="src\Resource\Asset\Texture\Texture.cpp" />
+    <ClCompile Include="src\Resource\Asset\Texture\Texture2D.cpp" />
+    <ClCompile Include="src\Resource\AssetImporter\Texture\TextureImporter.cpp" />
+    <ClCompile Include="src\ECS\System\TransformSystem\TransformAPI.cpp" />
+    <ClCompile Include="src\ECS\System\TransformSystem\TransformSystem.cpp" />
+    <ClCompile Include="src\ECS\System\UISystems\UIAPI.cpp" />
+    <ClCompile Include="src\ECS\System\UISystems\UIButtonSystem\UIButtonSystem.cpp" />
+    <ClCompile Include="src\ECS\System\UISystems\UICanvasSystem\UICanvasSystem.cpp" />
+    <ClCompile Include="src\ECS\System\UISystems\UIEventSystem\UIEventSystem.cpp" />
+    <ClCompile Include="src\Resource\Asset\UI\UILayout.cpp" />
+    <ClCompile Include="src\Resource\AssetImporter\UILayout\UILayoutImporter.cpp" />
+    <ClCompile Include="src\ECS\System\UISystems\UILayoutSystem\UILayoutSystem.cpp" />
+    <ClCompile Include="src\Resource\Asset\UI\UIManager.cpp" />
+    <ClCompile Include="src\ECS\System\UISystems\UISliderSystem\UISliderSystem.cpp" />
+    <ClCompile Include="src\Math\Vector\Vector2\Vector2.cpp" />
+    <ClCompile Include="src\Math\Vector\Vector3\Vector3.cpp" />
+    <ClCompile Include="src\Math\Vector\Vector3\Vector3Int.cpp" />
+    <ClCompile Include="src\Math\Vector\Vector4\Vector4.cpp" />
+    <ClCompile Include="src\System\Window\Windows-NativeWindow.cpp" />
+    <ClCompile Include="src\Precompiled.cpp">
+      <PrecompiledHeader>Create</PrecompiledHeader>
+    </ClCompile>
+    <ClCompile Include="src\Math\Rect\Rect.cpp" />
+    <ClCompile Include="src\Scene\SceneManager.cpp" />
+    <ClCompile Include="src\System\Time\Time.cpp" />
+    <ClCompile Include="src\Math\Vector\Vector2\Vector2Int.cpp" />
+    <ClCompile Include="src\ECS\World\World.cpp" />
+    <ClInclude Include="include\ECS\Component\AIAgent\AIAgent.h" />
+    <ClInclude Include="include\ECS\System\AIAgentSystem\AIAgentSystem.h" />
+    <ClInclude Include="include\IGame.h" />
+    <ClInclude Include="include\RedstarEngine.h" />
+    <ClInclude Include="include\Math\Bounds\Bounds.h" />
+    <ClInclude Include="include\Math\Color\Color.h" />
+    <ClInclude Include="include\Resource\Asset\Animation\Animation.h" />
+    <ClInclude Include="include\ECS\System\AnimationSystem\AnimationSystem.h" />
+    <ClInclude Include="include\ECS\Component\Animator\Animator.h" />
+    <ClInclude Include="include\Application.h">
+      <PrecompiledHeader>NotUsing</PrecompiledHeader>
+    </ClInclude>
+    <ClInclude Include="include\ECS\Archetype\Archetype.h" />
+    <ClInclude Include="include\ECS\Archetype\ArchetypeManager.h" />
+    <ClInclude Include="include\Resource\AssetImporter\AssetImporter.h" />
+    <ClInclude Include="include\Resource\Asset\AssetManager.h" />
+    <ClInclude Include="include\ECS\Component\Attackable\Attackable.h" />
+    <ClInclude Include="include\ECS\System\AttackableSystem\AttackableSystem.h" />
+    <ClInclude Include="include\ECS\System\AudioSystem\AudioAPI.h" />
+    <ClInclude Include="include\Resource\Asset\Audio\AudioClip.h" />
+    <ClInclude Include="include\Resource\AssetImporter\Audio\AudioImporter.h" />
+    <ClInclude Include="include\ECS\Component\Audio\AudioListener.h" />
+    <ClInclude Include="include\Resource\Asset\Audio\AudioManager.h" />
+    <ClInclude Include="include\ECS\Component\Audio\AudioSource.h" />
+    <ClInclude Include="include\ECS\System\AudioSystem\AudioSystem.h" />
+    <ClInclude Include="include\ECS\Component\BehaviourTree\BehaviourTree.h" />
+    <ClInclude Include="include\ECS\System\BehaviourTreeSystem\BehaviourTreeSystem.h" />
+    <ClInclude Include="include\Graphics\DescriptorHeap\BindlessHeap.h" />
+    <ClInclude Include="include\ECS\Component\BoneSocket\BoneSocket.h" />
+    <ClInclude Include="include\ECS\System\BoneSocketSystem\BoneSocketSystem.h" />
+    <ClInclude Include="include\Math\Bounds(AABB)\Bounds.h" />
+    <ClInclude Include="include\System\BehaviourTree\BehaviourTreeNode\BehaviourTreeNode.h" />
+    <ClInclude Include="include\System\BehaviourTree\BTActions\BTActions.h" />
+    <ClInclude Include="include\System\BehaviourTree\BTComposites\BTComposites.h" />
+    <ClInclude Include="include\System\BehaviourTree\BTDecorators\BTDecorators.h" />
+    <ClInclude Include="include\ECS\Component\UI\UIObjects\Button.h" />
+    <ClInclude Include="include\Input\Control\ButtonControl.h" />
+    <ClInclude Include="include\Resource\Asset\UI\ButtonFunctionRegistry.h" />
+    <ClInclude Include="include\ECS\Component\Camera\Camera.h" />
+    <ClInclude Include="include\ECS\System\CameraSystem\CameraSystem.h" />
+    <ClInclude Include="include\ECS\Archetype\Chunk.h" />
+    <ClInclude Include="include\ECS\Component\Collider\Collider.h" />
+    <ClInclude Include="include\ECS\Component\Collider\CollisionEvents.h" />
+    <ClInclude Include="include\ECS\System\CollisionSystem\CollisionMatrix.h" />
+    <ClInclude Include="include\System\Collision\CollisionPair.h" />
+    <ClInclude Include="include\ECS\System\CollisionSystem\CollisionQuery.h" />
+    <ClInclude Include="include\System\Collision\CollisionSolver.h" />
+    <ClInclude Include="include\ECS\System\CollisionSystem\CollisionSystem.h" />
+    <ClInclude Include="include\Math\Color(RGBA)\Color.h" />
+    <ClInclude Include="include\Resource\Asset\Effect\Effect.h" />
+    <ClInclude Include="include\ECS\System\EffectSystem\EffectAPI.h" />
+    <ClInclude Include="include\Resource\Asset\Effect\EffectManager.h" />
+    <ClInclude Include="include\ECS\Component\Effect\EffectSource.h" />
+    <ClInclude Include="include\Resource\AssetImporter\Effect\EffectImporter.h" />
+    <ClInclude Include="include\ECS\System\EffectSystem\EffectSystem.h" />
+    <ClInclude Include="include\Resource\Asset\Font\Font.h" />
+    <ClInclude Include="include\Resource\AssetImporter\Font\FontImporter.h" />
+    <ClInclude Include="include\Resource\AssetImporter\JSON\JSONImporter.h" />
+    <ClInclude Include="include\Input\InputCodeMap.h" />
+    <ClInclude Include="include\Graphics\CommandBuffer\CommandBuffer.h" />
+    <ClInclude Include="include\ECS\Component\Damageable\Damageable.h" />
+    <ClInclude Include="include\ECS\Component\Damageable\Enum\DamageType.h" />
+    <ClInclude Include="include\System\Debug\DebugLineRenderer.h" />
+    <ClInclude Include="include\System\Debug\DebugManager.h" />
+    <ClInclude Include="include\ECS\Component\DebugRenderer\DebugRenderer.h" />
+    <ClInclude Include="include\System\Debug\DebugStats.h" />
+    <ClInclude Include="include\System\Debug\DebugTextRenderer.h" />
+    <ClInclude Include="include\Graphics\DescriptorHeap\DescriptorHeap.h" />
+    <ClInclude Include="include\ECS\Entity\Entity.h" />
+    <ClInclude Include="include\ECS\Entity\EntityManager.h" />
+    <ClInclude Include="include\ECS\Component\UI\EventSystem.h" />
+    <ClInclude Include="include\Resource\AssetImporter\Texture\FilterMode.h" />
+    <ClInclude Include="include\System\FNV-1a\FNV-1a.h" />
+    <ClInclude Include="include\Graphics\FrameResource\FrameResource.h" />
+    <ClInclude Include="include\Input\Gamepad\Gamepad.h" />
+    <ClInclude Include="include\Math\GeometryUtility.h" />
+    <ClInclude Include="include\Graphics\Graphics.h" />
+    <ClInclude Include="include\Graphics\Buffer\GraphicsBuffer.h" />
+    <ClInclude Include="include\ECS\Component\UI\LayoutGroup\HorizontalLayoutGroup.h" />
+    <ClInclude Include="include\ECS\Component\HP\HP.h" />
+    <ClInclude Include="include\ECS\System\HPSystem\HPSystem.h" />
+    <ClInclude Include="include\ECS\Component\IComponentData.h" />
+    <ClInclude Include="include\Resource\AssetImporter\Image\ImageImporter.h" />
+    <ClInclude Include="include\ECS\Component\Input\Input.h" />
+    <ClInclude Include="include\Input\InputBind.h" />
+    <ClInclude Include="include\Input\Control\InputControls.h" />
+    <ClInclude Include="include\Input\InputDeviceType\InputDeviceType.h" />
+    <ClInclude Include="include\Input\InputManager.h" />
+    <ClInclude Include="include\ECS\System\InputSystem\InputSystem.h" />
+    <ClInclude Include="include\Input\Keyboard\Keyboard.h" />
+    <ClInclude Include="include\Input\Keyboard\KeyCode.h" />
+    <ClInclude Include="include\ECS\Component\Layer\Layer.h" />
+    <ClInclude Include="include\System\Layers\Layers.h" />
+    <ClInclude Include="include\ECS\Component\Light\Light.h" />
+    <ClInclude Include="include\ECS\System\LightSystem\LightSystem.h" />
+    <ClInclude Include="include\System\List\List.h" />
+    <ClInclude Include="include\ECS\Component\LocomotionData\LocomotionData.h" />
+    <ClInclude Include="include\System\Utils\Locomotion\LocomotionUtility.h" />
+    <ClInclude Include="include\Resource\Asset\Material\Material.h" />
+    <ClInclude Include="include\Math\Mathf.h" />
+    <ClInclude Include="include\Math\Matrix\Matrix4x4.h" />
+    <ClInclude Include="include\Resource\Asset\Mesh\Mesh.h" />
+    <ClInclude Include="include\ECS\Component\MeshFilter\MeshFilter.h" />
+    <ClInclude Include="include\ECS\Component\MeshRenderer\MeshRenderer.h" />
+    <ClInclude Include="include\ECS\System\MeshRendererSystem\MeshRendererSystem.h" />
+    <ClInclude Include="include\Resource\AssetImporter\Model\ModelImporter.h" />
+    <ClInclude Include="include\Resource\AssetImporter\Model\ModelImporterSettings.h" />
+    <ClInclude Include="include\Input\Mouse\Mouse.h" />
+    <ClInclude Include="include\System\Path\Path.h" />
+    <ClInclude Include="include\System\Physics\Physics.h" />
+    <ClInclude Include="include\System\Physics\PhysicsIntegrator.h" />
+    <ClInclude Include="include\ECS\System\PhysicsSimulationSystem\PhysicsSimulationSystem.h" />
+    <ClInclude Include="include\ECS\System\PhysicsSystem\PhysicsSystem.h" />
+    <ClInclude Include="include\Math\Plane\Plane.h" />
+    <ClInclude Include="include\Rendering\ProceduralSky\ProceduralSkyRenderer.h" />
+    <ClInclude Include="include\ECS\Component\Projectile\Projectile.h" />
+    <ClInclude Include="include\ECS\System\ProjectileSystem\ProjectileSystem.h" />
+    <ClInclude Include="include\Math\Quaternion\Quaternion.h" />
+    <ClInclude Include="include\Math\Ray\Ray.h" />
+    <ClInclude Include="include\ECS\Component\UI\LayoutGroup\RectOffset.h" />
+    <ClInclude Include="include\ECS\Component\UI\RectTransform.h" />
+    <ClInclude Include="include\System\Reference\Reference.h" />
+    <ClInclude Include="include\System\Screen\Resolution.h" />
+    <ClInclude Include="include\Resource\ResourceManager.h" />
+    <ClInclude Include="include\System\ScopedProfiler.h" />
+    <ClInclude Include="include\System\Screen\Screen.h" />
+    <ClInclude Include="include\Resource\Asset\Shader\Shader.h" />
+    <ClInclude Include="include\Graphics\Shader\ShaderBytecode.h" />
+    <ClInclude Include="include\Resource\AssetImporter\Shader\ShaderImporter.h" />
+    <ClInclude Include="include\Resource\Asset\Shader\ShaderRegistry.h" />
+    <ClInclude Include="include\Resource\Asset\Shader\ShaderUtils.h" />
+    <ClInclude Include="include\System\Singleton\Singleton.h" />
+    <ClInclude Include="include\Resource\Asset\Skeleton\Skeleton.h" />
+    <ClInclude Include="include\ECS\Component\SkinnedMeshRenderer\SkinnedMeshRenderer.h" />
+    <ClInclude Include="include\ECS\System\SkinnedMeshRendererSystem\SkinnedMeshRendererSystem.h" />
+    <ClInclude Include="include\ECS\Component\UI\UIObjects\Slider.h" />
+    <ClInclude Include="include\System\SpatialHashGrid\SpatialHashBroadPhase.h" />
+    <ClInclude Include="include\System\SpatialHashGrid\3D\SpatialHashGrid.h" />
+    <ClInclude Include="include\System\SpatialHashGrid\2D\SpatialHashGrid2D.h" />
+    <ClInclude Include="include\Resource\Asset\Sprite\Sprite.h" />
+    <ClInclude Include="include\ECS\System\SpriteRendererSystem\SpriteAPI.h" />
+    <ClInclude Include="include\ECS\Component\SpriteRenderer\SpriteRenderer.h" />
+    <ClInclude Include="include\ECS\System\SpriteRendererSystem\SpriteRendererSystem.h" />
+    <ClInclude Include="include\System\String\StringUtility.h" />
+    <ClInclude Include="include\ECS\Component\Tag\Tag.h" />
+    <ClInclude Include="include\ECS\Component\UI\LayoutGroup\TextAnchor.h" />
+    <ClInclude Include="include\Resource\Asset\Texture\Texture.h" />
+    <ClInclude Include="include\Resource\Asset\Texture\Texture2D.h" />
+    <ClInclude Include="include\Resource\Asset\Texture\TextureDimension.h" />
+    <ClInclude Include="include\Resource\AssetImporter\Texture\TextureImporter.h" />
+    <ClInclude Include="include\Resource\Asset\Texture\TextureWrapMode.h" />
+    <ClInclude Include="include\ECS\Component\UI\UIObjects\Toggle.h" />
+    <ClInclude Include="include\ECS\System\TransformSystem\TransformAPI.h" />
+    <ClInclude Include="include\ECS\System\TransformSystem\TransformSystem.h" />
+    <ClInclude Include="include\ECS\Archetype\TypeInfo.h" />
+    <ClInclude Include="include\ECS\System\UISystems\UIAPI.h" />
+    <ClInclude Include="include\ECS\Component\UI\Canvas.h" />
+    <ClInclude Include="include\ECS\System\UISystems\UIButtonSystem\UIButtonSystem.h" />
+    <ClInclude Include="include\ECS\System\UISystems\UICanvasSystem\UICanvasSystem.h" />
+    <ClInclude Include="include\ECS\Component\UI\UIObjects\Image.h" />
+    <ClInclude Include="include\ECS\System\UISystems\UIEventSystem\UIEventSystem.h" />
+    <ClInclude Include="include\ECS\Component\UI\UIGraphic.h" />
+    <ClInclude Include="include\Resource\Asset\UI\UILayout.h" />
+    <ClInclude Include="include\Resource\AssetImporter\UILayout\UILayoutImporter.h" />
+    <ClInclude Include="include\ECS\System\UISystems\UILayoutSystem\UILayoutSystem.h" />
+    <ClInclude Include="include\Resource\Asset\UI\UIManager.h" />
+    <ClInclude Include="include\ECS\Component\UI\UINavigation.h" />
+    <ClInclude Include="include\ECS\System\UISystems\UISliderSystem\UISliderSystem.h" />
+    <ClInclude Include="include\System\Utils\Utils.h" />
+    <ClInclude Include="include\Math\Vector\Vector3\Vector3Int.h" />
+    <ClInclude Include="include\Math\Vector\Vector4\Vector4.h" />
+    <ClInclude Include="include\ECS\Component\UI\LayoutGroup\VerticalLayoutGroup.h" />
+    <ClInclude Include="include\ECS\View.h" />
+    <ClInclude Include="include\ECS\Component\MeshRenderer\WF\WFMeshRenderer.h" />
+    <ClInclude Include="include\System\Window\Windows-NativeWindow.h" />
+    <ClInclude Include="src\Precompiled.h" />
+    <ClInclude Include="include\Math\Rect\Rect.h" />
+    <ClInclude Include="include\Scene\Scene.h" />
+    <ClInclude Include="include\Scene\SceneManager.h" />
+    <ClInclude Include="include\ECS\System\System.h" />
+    <ClInclude Include="include\ECS\System\SystemList.h" />
+    <ClInclude Include="include\ECS\Component\Target\Target.h" />
+    <ClInclude Include="include\System\Time\Time.h" />
+    <ClInclude Include="include\ECS\Component\Transform\Transform.h" />
+    <ClInclude Include="include\Math\Vector\Vector2\Vector2.h" />
+    <ClInclude Include="include\Math\Vector\Vector2\Vector2Int.h" />
+    <ClInclude Include="include\Math\Vector\Vector3\Vector3.h" />
+    <ClInclude Include="include\ECS\Component\Velocity\Velocity.h" />
+    <ClInclude Include="include\ECS\World\World.h" />
+    <None Include="include\ECS\System\CameraSystem\Camera.hlsli" />
+    <None Include="include\ECS\System\SpriteRendererSystem\SpriteRenderer.hlsl" />
+    <None Include="include\Rendering\ProceduralSky\ProceduralSky.hlsl" />
+    <None Include="include\Resource\Asset\Shader\HLSL\PBR.hlsl" />
+    <None Include="include\Resource\Asset\Shader\HLSL\Standard.hlsl" />
+    <None Include="include\Resource\Asset\Shader\HLSL\ScreenSpaceOverlay.hlsl" />
+    <None Include="include\Resource\Asset\Shader\HLSL\Standard.hlsli" />
+    <None Include="include\Resource\Asset\Shader\HLSL\TypeMarshalling.hlsli" />
+  </ItemGroup>
+  <Import Project="$(VCTargetsPath)\Microsoft.Cpp.targets" />
+  <ItemGroup>
+    <ClInclude Include="include\ECS\Component\Input\MoveInput.h" />
+  </ItemGroup>
+</Project>
