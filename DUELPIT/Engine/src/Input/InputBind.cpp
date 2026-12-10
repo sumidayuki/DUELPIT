@@ -31,6 +31,8 @@ InputBind::InputBind(const std::string& path)
 			m_spriteBindMap[inputKey][deviceType] = nullptr;
 		}
 	}
+
+	UpdateSpriteBindMap();
 }
 
 void InputBind::BindSprite(const std::string& inputKey, InputDeviceType deviceType, Texture2D* texture)

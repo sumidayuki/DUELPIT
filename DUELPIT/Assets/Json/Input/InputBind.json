@@ -42,7 +42,7 @@
 		},
 		{
 			"InputKey": "Guard",
-			"Key": "shift",
+			"Key": "left_shift",
 			"Gamepad": "gamepad_left_shoulder"
 		}
 	]
