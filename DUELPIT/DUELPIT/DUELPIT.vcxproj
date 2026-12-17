@@ -135,7 +135,7 @@
       <LanguageStandard>stdcpp20</LanguageStandard>
       <PrecompiledHeaderFile>Precompiled.h</PrecompiledHeaderFile>
       <ForcedIncludeFiles>Precompiled.h;%(ForcedIncludeFiles)</ForcedIncludeFiles>
-      <AdditionalIncludeDirectories>$(SolutionDir)Engine\include;$(SolutionDir)External\Assimp\include;$(SolutionDir)External;$(SolutionDir)External\include\directx;$(SolutionDir)External\Effekseer\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)RedstarEngine\include;$(SolutionDir)External\Assimp\include;$(SolutionDir)External;$(SolutionDir)External\include\directx;$(SolutionDir)External\Effekseer\include;%(AdditionalIncludeDirectories);$(SolutionDir)RedstarEngine\include;$(SolutionDir)RedstarEngine\include;$(SolutionDir)External\Assimp\include;$(SolutionDir)External;$(SolutionDir)External\include\directx;$(SolutionDir)External\Effekseer\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <AdditionalOptions>%(AdditionalOptions)</AdditionalOptions>
     </ClCompile>
     <Link>
@@ -154,7 +154,7 @@
       <SDLCheck>true</SDLCheck>
       <PreprocessorDefinitions>NDEBUG;_WINDOWS;%(PreprocessorDefinitions)</PreprocessorDefinitions>
       <ConformanceMode>true</ConformanceMode>
-      <AdditionalIncludeDirectories>$(SolutionDir)Engine\include;$(SolutionDir)External\Assimp\include;$(SolutionDir)External;$(SolutionDir)External\include\directx;$(SolutionDir)External\Effekseer\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
+      <AdditionalIncludeDirectories>$(SolutionDir)Engine\include;$(SolutionDir)External\Assimp\include;$(SolutionDir)External;$(SolutionDir)External\include\directx;$(SolutionDir)External\Effekseer\include;%(AdditionalIncludeDirectories);$(SolutionDir)RedstarEngine\include;$(SolutionDir)RedstarEngine\include;$(SolutionDir)External\Assimp\include;$(SolutionDir)External;$(SolutionDir)External\include\directx;$(SolutionDir)External\Effekseer\include;%(AdditionalIncludeDirectories)</AdditionalIncludeDirectories>
       <RuntimeLibrary>MultiThreadedDLL</RuntimeLibrary>
       <LanguageStandard>stdcpp20</LanguageStandard>
       <PrecompiledHeader>Use</PrecompiledHeader>
